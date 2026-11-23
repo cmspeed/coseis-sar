@@ -85,6 +85,15 @@ def test_snapped_grid_matches_the_med90_composites() -> None:
     assert composites.utm_epsg(119.85, -0.26) == 32750
 
 
+def test_grid_check_allows_one_pixel_of_rounding() -> None:
+    # Bukittinggi 2022: the AOI's east edge on a pixel boundary predicts one column more
+    stored = {"x0": 566820.0, "y0": 79510.0, "cols": 11131, "rows": 11059, "epsg": 32647}
+    predicted = {"x0": 566820, "y0": 79510, "cols": 11132, "rows": 11059}
+    assert composites.grid_matches(predicted, stored)
+    assert not composites.grid_matches({**predicted, "cols": 11133}, stored)
+    assert not composites.grid_matches({**predicted, "x0": 566830}, stored)
+
+
 def test_new_recipes_are_complete_and_med90_is_unchanged() -> None:
     recipes = store.COMPOSITE_RECIPES
     assert recipes["med90"]["pre_window"] == "[event - 90 d, event)"

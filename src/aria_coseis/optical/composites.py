@@ -239,6 +239,19 @@ def ee_geometries(ee: Any, aoi: Any, grid: dict[str, Any]) -> tuple[Any, Any]:
     return roi, region
 
 
+def grid_matches(predicted: dict[str, Any], grid: dict[str, Any]) -> bool:
+    """
+    Whether an AOI's predicted grid is the reference grid: the same origin, and a size within one
+    pixel (an AOI edge on a pixel boundary can round either way; exports use the stored grid).
+    """
+    return (
+        predicted["x0"] == grid["x0"]
+        and predicted["y0"] == grid["y0"]
+        and abs(predicted["cols"] - grid["cols"]) <= 1
+        and abs(predicted["rows"] - grid["rows"]) <= 1
+    )
+
+
 def check_grid(ee: Any, root: Path, event: str, aoi: Any, reference: str) -> dict[str, Any]:
     """The reference composites' grid; raises unless the AOI reproduces it."""
     pairs, _ = runs.composite_pairs(root, event, reference)
@@ -251,7 +264,7 @@ def check_grid(ee: Any, root: Path, event: str, aoi: Any, reference: str) -> dic
     ring = roi.transform(proj, 0.1).bounds(0.1, proj).coordinates().getInfo()[0]
     xs, ys = [p[0] for p in ring], [p[1] for p in ring]
     predicted = snapped_grid(min(xs), min(ys), max(xs), max(ys))
-    if any(predicted[k] != grid[k] for k in predicted):
+    if not grid_matches(predicted, grid):
         raise ValueError(
             f"{event}: the AOI gives the grid {predicted}, not the {reference} grid {grid} "
             "(has the USGS finite-fault model changed?)"
