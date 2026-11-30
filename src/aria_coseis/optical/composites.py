@@ -132,7 +132,8 @@ def planned_composites(
     The composites of a recipe for an event: one per path of the reference recipe and stage,
     with its file name, window and what to do ("registered", "reuse" or "export"). A reused
     composite that does not exist yet raises, or with strict=False is planned as "reuse later"
-    (with the window its recipe gives).
+    (with the window its recipe gives). When the source recipe exists for the event but not for
+    this path (its window had no usable scenes), the composite is "missing": not built.
     """
     definition = store.COMPOSITE_RECIPES[recipe]
     if "window_days" not in definition:
@@ -160,12 +161,20 @@ def planned_composites(
                     and e.get("path") == pair["path"]
                     and e.get("stage") == source_stage
                 ]
-                if not matches and not strict:
+                source_made = any(
+                    not name.startswith("_") and e.get("recipe") == source_recipe
+                    for name, e in index.items()
+                )
+                if not matches and (not strict or source_made):
+                    # not made yet (planning only), or made for the event but this path was left
+                    # out (a window without usable scenes): "missing", not built
                     start, end = stage_window(source_recipe, source_stage, origin)
                     source_name = store.composite_name(
                         "S2", pair["path"], "TOA", "B8", source_stage, source_recipe, start, end
                     )
-                    item.update(action="reuse later", source=source_name)
+                    item.update(
+                        action="reuse later" if not source_made else "missing", source=source_name
+                    )
                 elif len(matches) != 1:
                     raise ValueError(
                         f"{event} P{pair['path']}: {recipe} {stage} reuses the {source_recipe} "
@@ -314,7 +323,7 @@ def plan_event(ee: Any, root: Path, event: str, recipe: str, reference: str) -> 
                 scenes(scene_collection(ee, roi, item["path"], item["start"], item["end"], recipe))
             )
             what = f"export ({n} scenes in the window)"
-        elif what in ("reuse", "reuse later"):
+        elif what in ("reuse", "reuse later", "missing"):
             what = f"{what} {item['source']}"
         print(f"  P{item['path']:<4} {item['stage']:<4} {item['name']}: {what}")
 
@@ -427,6 +436,9 @@ def start_event(
         if item["action"] == "reuse":
             register_reused(root, event, item, recipe, code)
             job["outcome"][name] = f"registered (same file as {item['source']})"
+            continue
+        if item["action"] == "missing":
+            job["outcome"][name] = f"not built: reuses {item['source']}, which was not built"
             continue
         job["exports"].append(item)
         known = tasks.get(name)

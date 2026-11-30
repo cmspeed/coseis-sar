@@ -152,6 +152,22 @@ def test_plan_exports_new_windows_and_reuses_stages(tmp_path: Path) -> None:
         composites.planned_composites(tmp_path, EVENT, "med90", ORIGIN)
 
 
+def test_a_reused_stage_left_out_by_its_recipe_is_missing_not_fatal(tmp_path: Path) -> None:
+    # Kumamoto 2016: med90snowcdseref has path 60 but not path 103 (no usable scenes), so the
+    # seasonal recipe skips path 103 instead of stopping
+    folder = fake_store(tmp_path)
+    index = json.loads((folder / "composites.json").read_text())
+    index["S2_P99_TOA_B8_POST_med90snow_x.tif"] = {
+        "recipe": "med90snow",
+        "path": 99,
+        "stage": "POST",
+    }
+    (folder / "composites.json").write_text(json.dumps(index))
+    plan = composites.planned_composites(tmp_path, EVENT, "seas90snow", ORIGIN)
+    assert [(i["stage"], i["action"]) for i in plan] == [("PRE", "export"), ("POST", "missing")]
+    assert plan[1]["source"] == MED90[("POST", 27)].replace("med90", "med90snow")
+
+
 def test_the_control_reuses_another_recipes_pre_as_its_post(tmp_path: Path) -> None:
     fake_store(tmp_path)
     later = composites.planned_composites(tmp_path, EVENT, "seas90ctrl", ORIGIN, strict=False)

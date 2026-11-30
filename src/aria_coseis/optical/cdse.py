@@ -721,6 +721,10 @@ def build_event(
             composites.register_reused(root, event, item, recipe, code)
             outcome[name] = f"registered (same file as {item['source']})"
             continue
+        if item["action"] == "missing":
+            outcome[name] = f"not built: reuses {item['source']}, which was not built"
+            print(f"  {name}: {outcome[name]}", flush=True)
+            continue
         scenes = item["scenes"]
         print(
             f"  P{item['path']} {item['stage']}: {len(scenes)} scenes ({len(item['left_out'])} left out)"
