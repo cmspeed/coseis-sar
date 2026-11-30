@@ -211,3 +211,29 @@ def test_build_exits_with_an_error_when_an_event_fails(tmp_path, monkeypatch):
     with pytest.raises(SystemExit) as raised:
         cdse.main(["build", "--recipe", "med90snowcdse", "--event", "e1", "--event", "e2"])
     assert "2 of 2 events failed" in str(raised.value)
+
+
+def test_a_window_without_usable_scenes_is_skipped_not_fatal(tmp_path, monkeypatch):
+    # Malango 2022: every POST product of path 130 was NOT_REFINED; the other paths still build
+    refinement = "geometric refinement failed (NOT_REFINED) in every product"
+    left_out = {"a": refinement, "b": refinement, "c": "offline"}
+    items = [
+        {
+            "name": "S2_P130_POST.tif",
+            "action": "export",
+            "path": 130,
+            "stage": "POST",
+            "scenes": [],
+            "left_out": left_out,
+        },
+        {"name": "S2_P59_PRE.tif", "action": "registered", "path": 59, "stage": "PRE"},
+    ]
+    monkeypatch.setattr(cdse, "event_setup", lambda *a: {"aoi": None, "grid": {}})
+    monkeypatch.setattr(cdse, "plan_event", lambda *a: items)
+    monkeypatch.setattr(cdse, "Session", lambda: None)
+    monkeypatch.setattr(cdse.store, "write_recipes", lambda root: None)
+    outcome = cdse.build_event(tmp_path, "e", "med90snowcdseref", "med90", {}, 1)
+    assert outcome["S2_P130_POST.tif"].startswith("not built: no usable scenes (2 geometric")
+    assert "1 offline" in outcome["S2_P130_POST.tif"]
+    assert outcome["S2_P59_PRE.tif"] == "already registered"
+    assert cdse.left_out_summary({}) == "no acquisitions in the window"

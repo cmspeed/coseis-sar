@@ -43,7 +43,7 @@ import re
 import sys
 import threading
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -694,6 +694,14 @@ def plan_event(
     return items
 
 
+def left_out_summary(left_out: dict[str, str]) -> str:
+    """'<count> <reason>; ...' for the scenes left out of a window, most frequent first."""
+    if not left_out:
+        return "no acquisitions in the window"
+    counts = Counter(left_out.values()).most_common()
+    return "; ".join(f"{n} {reason}" for reason, n in counts)
+
+
 def build_event(
     root: Path, event: str, recipe: str, reference: str, code: dict[str, Any], workers: int
 ) -> dict[str, str]:
@@ -717,6 +725,12 @@ def build_event(
         print(
             f"  P{item['path']} {item['stage']}: {len(scenes)} scenes ({len(item['left_out'])} left out)"
         )
+        if not scenes:
+            # Not built; the event keeps the recipe's other paths (a path covered only by open
+            # ocean has no acquisitions, and refined-only recipes can leave a window empty).
+            outcome[name] = f"not built: no usable scenes ({left_out_summary(item['left_out'])})"
+            print(f"  {name}: {outcome[name]}", flush=True)
+            continue
         with ThreadPoolExecutor(DOWNLOAD_THREADS) as pool:
             probability = recipe_mask(recipe).get("cloud_probability_min") is not None
             for status in pool.map(
