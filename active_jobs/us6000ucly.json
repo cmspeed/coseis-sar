@@ -38,7 +38,11 @@
             ],
             "partial_job_file": "job_m_59_238_km_sw_of_yanglong_china_DESCENDING_77_partial.json",
             "reference_date": "2026-11-19",
-            "status": "AWAITING_POST_SEISMIC"
+            "status": "READY_FOR_EMAIL",
+            "orbits": "restituted",
+            "processing_status": "Success",
+            "dates": "2026-11-19 (Pre) - 2026-12-01 (Post)",
+            "location": "<archive>/URGENT_RESPONSE/2026/m_59_238_km_sw_of_yanglong_china_us6000ucly/S1-COSEIS_SAR_UR-D-R-077-tops-20261201_20261119-234336-00093E_00035N-PP-6f16-v1_0_0"
         },
         "DESCENDING_4": {
             "flight_direction": "DESCENDING",
