@@ -38,7 +38,11 @@
             ],
             "partial_job_file": "job_m_56_43_km_nnw_of_lake_minchumina_alaska_ASCENDING_65_partial.json",
             "reference_date": "2026-09-02",
-            "status": "AWAITING_POST_SEISMIC"
+            "status": "READY_FOR_EMAIL",
+            "orbits": "restituted",
+            "processing_status": "Success",
+            "dates": "2026-09-02 (Pre) - 2026-12-07 (Post)",
+            "location": "<archive>/URGENT_RESPONSE/2026/m_56_43_km_nnw_of_lake_minchumina_alaska_aka2026ukynnb/S1-COSEIS_SAR_UR-A-R-065-tops-20261207_20260902-033625-00153W_00062N-PP-b9bf-v1_0_0"
         }
     }
 }
