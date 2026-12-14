@@ -59,7 +59,10 @@
             ],
             "partial_job_file": "job_m_57_46_km_ene_of_ossora_russia_DESCENDING_89_partial.json",
             "reference_date": "2026-12-02",
-            "status": "AWAITING_POST_SEISMIC"
+            "status": "READY_FOR_EMAIL",
+            "processing_status": "Failed: Command '['conda', 'run', '-n', 'topsapp_env_trappist_python11', 'taskset', '-c', '0-16', 'isce2_topsapp', '--reference-scenes', 'S1D_IW_SLC__1SDV_20261214T192146_20261214T192213_005905_00B654_0B3C S1D_IW_SLC__1SDV_20261214T192211_20261214T192237_005905_00B654_601D', '--secondary-scenes', 'S1D_IW_SLC__1SDV_20261202T192212_20261202T192238_005730_00B045_45A8 S1D_IW_SLC__1SDV_20261202T192147_20261202T192214_005730_00B045_9A58', '--frame-id', '-1', '--estimate-ionosphere-delay', 'True', '--esd-coherence-threshold', '-1', '--compute-solid-earth-tide', 'True', '--goldstein-filter-power', '0.5', '--output-resolution', '30', '--unfiltered-coherence', 'True', '--dense-offsets', 'True', '++process', 'coseis_sar']' returned non-zero exit status 1.",
+            "dates": "2026-12-02 (Pre) - 2026-12-14 (Post)",
+            "location": "<data>/m_57_46_km_ene_of_ossora_russia/DESCENDING089/coseismic/DESCENDING089_20261202_20261214"
         }
     }
 }
