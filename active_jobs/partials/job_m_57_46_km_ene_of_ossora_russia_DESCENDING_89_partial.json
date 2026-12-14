@@ -1,0 +1,22 @@
+[
+    {
+        "name": "m_57_46_km_ene_of_ossora_russia-DESCENDING89",
+        "job_type": "ARIA_S1_COSEIS",
+        "event_id": "us7000u63y",
+        "job_parameters": {
+            "granules": [],
+            "secondary_granules": [
+                "S1D_IW_SLC__1SDV_20261202T192212_20261202T192238_005730_00B045_45A8",
+                "S1D_IW_SLC__1SDV_20261202T192147_20261202T192214_005730_00B045_9A58"
+            ],
+            "frame_id": -1,
+            "estimate_ionosphere_delay": true,
+            "esd_coherence_threshold": -1,
+            "compute_solid_earth_tide": true,
+            "goldstein_filter_power": 0.5,
+            "unfiltered_coherence": true,
+            "dense_offsets": true,
+            "output_resolution": 30
+        }
+    }
+]
