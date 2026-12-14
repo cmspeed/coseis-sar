@@ -11,6 +11,13 @@ the groups above them) are created anew. h5repack cannot do this: it drops the g
 creation-order flag, which changes the order netCDF lists attributes in. A product with nothing
 left to compress (after the add_2d_layer fix) is copied the same way.
 
+Temporary (issue #59), until DockerizedTopsApp writes it so itself: the azimuth pixel offsets are
+multiplied by -1, so that positive is displacement along the satellite flight direction (topsApp
+writes positive against it, on ascending and descending tracks), and the layer's description says
+so (AZIMUTH_DESCRIPTION, replacing the original text in place). The fill value (-10000), NaN and
+zeros are kept bit for bit. A product whose description is already AZIMUTH_DESCRIPTION is not
+flipped again; any other description stops the placement.
+
 The file is written to a hidden .part name, flushed and dropped from the page cache (so the check
 reads it back from disk), checked by check_pair(), and only then renamed. Other files (the PNG)
 are copied with direct I/O and checked by SHA-256. The source is only read.
@@ -50,6 +57,13 @@ ADDITIONAL_LAYERS = (
     "science/grids/data/denseOffsetsSNR",
 )
 REFERENCE_LAYER = "science/grids/data/losDisplacement"
+AZIMUTH_LAYER = "science/grids/data/azimuthPixelOffsets"
+AZIMUTH_FILL = np.float32(-10000.0)
+AZIMUTH_DESCRIPTION_TOPSAPP = "Azimuth pixel offsets measured through patch correlation."
+AZIMUTH_DESCRIPTION = (
+    "Azimuth pixel offsets measured through patch correlation. Positive values indicate "
+    "displacement along the satellite flight direction."
+)
 NC_STORAGE_ATTRS = re.compile(
     r'^(_Storage = "chunked"|_ChunkSizes = \d+(, \d+)*|_Shuffle = "true"|_DeflateLevel = 4) ;$'
 )
@@ -70,6 +84,38 @@ def targets(path: Path) -> dict[str, tuple[int, ...]]:
             ):
                 found[name] = tuple(min(c, s) for c, s in zip(ref, obj.shape))
     return found
+
+
+def needs_azimuth_flip(path: Path) -> bool:
+    """True when the azimuth offsets still have topsApp's sign (positive against the flight
+    direction), False when they were already flipped (AZIMUTH_DESCRIPTION); raises otherwise."""
+    with h5py.File(path, "r") as f:
+        text = f[AZIMUTH_LAYER].attrs.get("description")
+    if text == AZIMUTH_DESCRIPTION_TOPSAPP.encode():
+        return True
+    if text == AZIMUTH_DESCRIPTION.encode():
+        return False
+    raise RuntimeError(f"unexpected azimuthPixelOffsets description {text!r}")
+
+
+def negated(x: np.ndarray) -> np.ndarray:
+    """x * -1, except the fill value, NaN and zeros (kept bit for bit: no -0.0)."""
+    y = x.copy()
+    m = (x != AZIMUTH_FILL) & ~np.isnan(x) & (x != 0)
+    y[m] = -x[m]
+    return y
+
+
+def write_text_attr(loc: Any, name: str, text: str, like: Any) -> None:
+    """A text attribute on loc with the HDF5 string type and dataspace of attribute like (netCDF's
+    fixed-length text), sized to text."""
+    raw = text.encode("ascii")
+    tid = like.get_type().copy()
+    if tid.get_class() != h5py.h5t.STRING or tid.is_variable_str():
+        raise RuntimeError("template attribute is not fixed-length text")
+    tid.set_size(len(raw))
+    aid = h5py.h5a.create(loc, name.encode(), tid, like.get_space())
+    aid.write(np.array(raw, dtype=f"S{len(raw)}"), mtype=tid)
 
 
 def plain(f: h5py.File, value: Any) -> Any:
@@ -261,8 +307,11 @@ def fresh_dcpl(dsid: Any, chunks: tuple[int, ...] | None) -> Any:
     return new
 
 
-def rebuild(src: Path, dst: Path, tg: dict[str, tuple[int, ...]]) -> None:
-    """Write dst: src with the layers tg compressed and everything else as it is (module docstring)."""
+def rebuild(
+    src: Path, dst: Path, tg: dict[str, tuple[int, ...]], flip_azimuth: bool = False
+) -> None:
+    """Write dst: src with the layers tg compressed, the azimuth offsets flipped when flip_azimuth,
+    and everything else as it is (module docstring)."""
     with h5py.File(src, "r") as fa:
         fcpl = fresh_fcpl(fa)
         fapl = h5py.h5p.create(h5py.h5p.FILE_ACCESS)
@@ -273,6 +322,8 @@ def rebuild(src: Path, dst: Path, tg: dict[str, tuple[int, ...]]) -> None:
             # (the radarMetaData strings): H5Ocopy carries such a fill value over still pointing into
             # the source file's global heap, which breaks the copy
             special = dict(tg)
+            if flip_azimuth:
+                special.setdefault(AZIMUTH_LAYER, None)  # its own storage, unless compressed here
 
             def vlen_fill(name: str, obj: Any) -> None:
                 if isinstance(obj, h5py.Dataset) and name not in special:
@@ -323,14 +374,25 @@ def rebuild(src: Path, dst: Path, tg: dict[str, tuple[int, ...]]) -> None:
                             dcpl=fresh_dcpl(sds, special[child]),
                             lcpl=lcpl,
                         )
-                        copy_attrs(sds, dds)
+                        flip = flip_azimuth and child == AZIMUTH_LAYER
+                        if flip:
+                            for an in attr_names(sds):
+                                aid = h5py.h5a.open(sds, an.encode())
+                                if an == "description":
+                                    write_text_attr(dds, an, AZIMUTH_DESCRIPTION, aid)
+                                else:
+                                    copy_attr(aid, dds, an.encode(), refs_as_null=True)
+                        else:
+                            copy_attrs(sds, dds)
                         a, b = h5py.Dataset(sds), h5py.Dataset(dds)
                         if a.shape == ():
                             b[()] = a[()]
                         else:
-                            step = special[child][0] if special[child] else a.shape[0]
+                            chunks = special[child] or a.chunks
+                            step = chunks[0] if chunks else a.shape[0]
                             for r in range(0, a.shape[0], step):
-                                b[r : r + step] = a[r : r + step]
+                                block = a[r : r + step]
+                                b[r : r + step] = negated(block) if flip else block
                     else:
                         h5py.h5o.copy(sgid, name, dgid, name, lcpl=lcpl)
 
@@ -422,7 +484,48 @@ def ncdump(path: Path, flags: str) -> list[str]:
     return out.stdout.splitlines()[1:]
 
 
-def check_pair(orig: Path, new: Path, tg: dict[str, tuple[int, ...]] | None = None) -> dict:
+def azimuth_values_negated(a: h5py.Dataset, b: h5py.Dataset) -> bool:
+    """b == negated(a) bit for bit, in blocks of whole chunk rows."""
+    step = (b.chunks or a.chunks or (1024,))[0]
+    for r in range(0, a.shape[0], step):
+        if not np.array_equal(negated(a[r : r + step]).view("u4"), b[r : r + step].view("u4")):
+            return False
+    return True
+
+
+def azimuth_attrs_problems(fa: h5py.File, a: Any, fb: h5py.File, b: Any) -> list[str]:
+    """The flipped layer's attributes: a's, in the same order, with description AZIMUTH_DESCRIPTION
+    (fixed-length text)."""
+    problems = []
+    if stored_order(a.id) != stored_order(b.id) or sorted(attr_names(a.id)) != sorted(
+        attr_names(b.id)
+    ):
+        return ["attribute list or order differs"]
+    for k in a.attrs.keys():
+        ia, ib = a.attrs.get_id(k), b.attrs.get_id(k)
+        if k == "description":
+            t = ib.get_type()
+            if (
+                t.get_class() != h5py.h5t.STRING
+                or t.is_variable_str()
+                or b.attrs[k] != AZIMUTH_DESCRIPTION.encode()
+            ):
+                problems.append(f"description is {b.attrs[k]!r}")
+        elif (
+            ia.get_type() != ib.get_type()
+            or ia.shape != ib.shape
+            or plain(fa, a.attrs[k]) != plain(fb, b.attrs[k])
+        ):
+            problems.append(f"attribute {k} differs")
+    return problems
+
+
+def check_pair(
+    orig: Path,
+    new: Path,
+    tg: dict[str, tuple[int, ...]] | None = None,
+    flip_azimuth: bool = False,
+) -> dict:
     """Every check of a repacked file against its original. Returns problems (must be empty),
     expected differences and the storage of the compressed layers."""
     problems: list[str] = []
@@ -452,7 +555,10 @@ def check_pair(orig: Path, new: Path, tg: dict[str, tuple[int, ...]] | None = No
             if type(a) is not type(b):
                 problems.append(f"/{n}: object type differs")
                 continue
-            cmp = attrs_compare(fa, a, fb, b)
+            flipped = flip_azimuth and n == AZIMUTH_LAYER
+            cmp = "same" if flipped else attrs_compare(fa, a, fb, b)
+            if flipped:
+                problems += [f"/{n}: {p}" for p in azimuth_attrs_problems(fa, a, fb, b)]
             if cmp == "differ":
                 problems.append(f"/{n}: attributes differ")
             elif cmp == "order":
@@ -496,21 +602,45 @@ def check_pair(orig: Path, new: Path, tg: dict[str, tuple[int, ...]] | None = No
                 layers[n] = [a.id.get_storage_size(), b.id.get_storage_size()]
             elif storage(a) != storage(b):
                 problems.append(f"/{n}: storage changed {storage(a)} -> {storage(b)}")
-            if not same_values(a, b):
+            if flipped:
+                if not azimuth_values_negated(a, b):
+                    problems.append(f"/{n}: values are not the original's negated")
+            elif not same_values(a, b):
                 problems.append(f"/{n}: values differ")
         missing = sorted(set(tg) - set(layers))
         if missing:
             problems.append(f"layers not compressed: {missing}")
 
-    # The netCDF view: the header is identical, and the special attributes (-s) differ only by the
-    # storage of the compressed layers
-    if ncdump(orig, "-h") != ncdump(new, "-h"):
+    # The netCDF view: the header is identical (but for the flipped layer's description), and the
+    # special attributes (-s) differ only by the storage of the compressed layers
+    description_lines = (
+        [
+            f'azimuthPixelOffsets:description = "{AZIMUTH_DESCRIPTION_TOPSAPP}" ;',
+            f'azimuthPixelOffsets:description = "{AZIMUTH_DESCRIPTION}" ;',
+        ]
+        if flip_azimuth
+        else []
+    )
+
+    def header_diff(flags: str) -> tuple[list[str], list[str]]:
+        removed, added = [], []
+        for line in difflib.unified_diff(
+            ncdump(orig, flags), ncdump(new, flags), lineterm="", n=0
+        ):
+            if line.startswith(("---", "+++", "@@")):
+                continue
+            (removed if line[0] == "-" else added).append(line[1:].strip())
+        if description_lines:
+            if description_lines[0] in removed and description_lines[1] in added:
+                removed.remove(description_lines[0])
+                added.remove(description_lines[1])
+            else:
+                problems.append(f"ncdump {flags}: azimuthPixelOffsets description not replaced")
+        return removed, added
+
+    if header_diff("-h") != ([], []):
         problems.append("ncdump -h differs")
-    removed, added = [], []
-    for line in difflib.unified_diff(ncdump(orig, "-hs"), ncdump(new, "-hs"), lineterm="", n=0):
-        if line.startswith(("---", "+++", "@@")):
-            continue
-        (removed if line[0] == "-" else added).append(line[1:].strip())
+    removed, added = header_diff("-hs")
     short = {n.rsplit("/", 1)[-1] for n in tg}
     for line in removed:
         var, _, rest = line.partition(":")
@@ -571,9 +701,11 @@ def place(src: Path, dst: Path) -> dict[str, Any]:
         if src.suffix == ".nc":
             rec["kind"] = "repack"
             tg = targets(src)
-            rebuild(src, part, tg)
+            flip = needs_azimuth_flip(src)
+            rec["azimuth_flipped"] = flip
+            rebuild(src, part, tg, flip)
             drop_cache(part, sync=True)
-            rec.update(check_pair(src, part, tg))
+            rec.update(check_pair(src, part, tg, flip))
             drop_cache(part)
         else:
             rec["kind"] = "copy"
