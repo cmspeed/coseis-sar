@@ -48,7 +48,7 @@
             ],
             "partial_job_file": "job_m_57_46_km_ene_of_ossora_russia_ASCENDING_96_partial.json",
             "reference_date": "2026-12-03",
-            "status": "READY_FOR_EMAIL",
+            "status": "FAILED_NEEDS_ATTENTION",
             "processing_status": "Failed: Command '['conda', 'run', '-n', 'topsapp_env_trappist_python11', 'taskset', '-c', '0-16', 'isce2_topsapp', '--reference-scenes', 'S1D_IW_SLC__1SDV_20261215T063637_20261215T063707_005912_00B683_A103', '--secondary-scenes', 'S1D_IW_SLC__1SDV_20261203T063637_20261203T063708_005737_00B077_325B', '--frame-id', '-1', '--estimate-ionosphere-delay', 'True', '--esd-coherence-threshold', '-1', '--compute-solid-earth-tide', 'True', '--goldstein-filter-power', '0.5', '--output-resolution', '30', '--unfiltered-coherence', 'True', '--dense-offsets', 'True', '++process', 'coseis_sar']' returned non-zero exit status 1.",
             "dates": "2026-12-03 (Pre) - 2026-12-15 (Post)",
             "location": "<data>/m_57_46_km_ene_of_ossora_russia/ASCENDING096/coseismic/ASCENDING096_20261203_20261215"
