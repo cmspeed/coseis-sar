@@ -17,6 +17,7 @@ dependencies:
   - yagmail
   - matplotlib   # historic frame map (GeoDataFrame.explore)
   - mapclassify
+  - h5py         # the catalogue reads each product's footprint (aria_coseis.catalog)
   # Optical (--sensor sentinel-2/landsat); imported lazily, not needed for SAR-only runs
   - earthengine-api
   - google-cloud-storage

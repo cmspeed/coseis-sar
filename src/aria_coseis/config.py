@@ -52,6 +52,11 @@ LOCK_FILE = os.environ.get("COSEIS_LOCK_FILE") or "/tmp/coseis_processing.lock"
 # HISTORIC_EVENTS/. The processing machine sets COSEIS_ARCHIVE_DIR in its crontab.
 ARCHIVE_DIR = os.environ.get("COSEIS_ARCHIVE_DIR") or os.path.join("data", "COSEIS-ONE_STOP_SHOP")
 
+# Where the archive is published (a copy of ARCHIVE_DIR); the catalogue's download links point here
+ARCHIVE_URL = (
+    os.environ.get("COSEIS_ARCHIVE_URL") or "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/"
+)
+
 # Files in git (trackers, the outbox) never hold machine paths: locations in the archive and in the
 # data folder are written as <archive>/... and <data>/... (notify.portable). Emails put the real
 # roots back (notify.displayed) from these variables, which the Action reads from repository
@@ -67,6 +72,8 @@ PRECISE_LOCK_FILE = os.environ.get("COSEIS_PRECISE_LOCK_FILE") or "/tmp/coseis_p
 PRECISE_GIVE_UP_DAYS = 30
 # Held (on local disk) while either runner reads and rewrites a queue entry
 QUEUE_LOCK_FILE = os.environ.get("COSEIS_QUEUE_LOCK_FILE") or "/tmp/coseis_precise_queue.lock"
+# Held (on local disk) while either runner syncs the archive's catalogue (aria_coseis.catalog)
+CATALOG_LOCK_FILE = os.environ.get("COSEIS_CATALOG_LOCK_FILE") or "/tmp/coseis_catalog.lock"
 
 # topsApp: conda environment (the processing machine sets COSEIS_TOPSAPP_ENV in its crontab) and
 # the CPU cores each runner pins it to (taskset -c)
@@ -86,6 +93,11 @@ OUTBOX_STAGING_DIR = os.environ.get("COSEIS_OUTBOX_STAGING_DIR") or os.path.join
 def precise_queue_dir() -> str:
     """Queue of urgent-response products awaiting a precise-orbit rerun (one JSON per product)."""
     return os.path.join(ARCHIVE_DIR, "MANIFESTS", "precise_queue")
+
+
+def catalog_path() -> str:
+    """The archive's catalogue (aria_coseis.catalog), at the archive root."""
+    return os.path.join(ARCHIVE_DIR, "catalog.json")
 
 
 def get_recipients_from_env(var_name: str) -> list[str]:

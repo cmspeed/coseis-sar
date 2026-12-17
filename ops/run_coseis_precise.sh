@@ -33,6 +33,11 @@ LOG_FILE="logs/precise.log"
 # code is the clone's main, which run_coseis_forward.sh keeps up to date.
 python -u -m aria_coseis --precise >> "$LOG_FILE" 2>&1
 
+# List the new production products in the archive's catalogue (aria_coseis.catalog)
+if ! python -u -m aria_coseis.catalog sync >> "$LOG_FILE" 2>&1; then
+    echo "$(date): catalogue sync reported problems; the next run tries again." >> "$LOG_FILE"
+fi
+
 # Notifications for the email runner: move them into the tracker folder and push, holding the
 # git lock shared with run_coseis_forward.sh
 STAGING="${COSEIS_OUTBOX_STAGING_DIR:-outputs/outbox_pending}"
