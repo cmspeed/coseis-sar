@@ -358,6 +358,7 @@ def convert_event(old: dict[str, Any]) -> dict[str, Any]:
             "hours_from_mainshock": r["hours_from_mainshock"],
             "distance_km": r["epicentre_distance_km"],
             "products_containing": r["products_containing_it"],
+            **({"note": r["review_note"]} if r.get("review_note") else {}),
         }
         for r in old.get("related_events", [])
     ]
