@@ -1,0 +1,22 @@
+[
+    {
+        "name": "m_58_34_km_ese_of_ercis_turkey-DESCENDING152",
+        "job_type": "ARIA_S1_COSEIS",
+        "event_id": "us7000u7bn",
+        "job_parameters": {
+            "granules": [],
+            "secondary_granules": [
+                "S1C_IW_SLC__1SDV_20261213T030835_20261213T030902_010750_015840_7DE5",
+                "S1C_IW_SLC__1SDV_20261213T030810_20261213T030837_010750_015840_E62A"
+            ],
+            "frame_id": -1,
+            "estimate_ionosphere_delay": true,
+            "esd_coherence_threshold": -1,
+            "compute_solid_earth_tide": true,
+            "goldstein_filter_power": 0.5,
+            "unfiltered_coherence": true,
+            "dense_offsets": true,
+            "output_resolution": 30
+        }
+    }
+]

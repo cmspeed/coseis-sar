@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f4b2cfa95c6104a4bf9b88bd750518e7 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_f4b2cfa95c6104a4bf9b88bd750518e7" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f4b2cfa95c6104a4bf9b88bd750518e7 = L.map(
+                "map_f4b2cfa95c6104a4bf9b88bd750518e7",
+                {
+                    center: [38.91, 43.7259],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d2b18c4657dc90940b7334d042fd8d9b = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d2b18c4657dc90940b7334d042fd8d9b.addTo(map_f4b2cfa95c6104a4bf9b88bd750518e7);
+        
+    
+            var feature_group_9fb7f54aa0cbbe4733d54087de575a7d = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_da8bd23af5a3522dc5f0feccf593ca48_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#b02020", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_da8bd23af5a3522dc5f0feccf593ca48_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_da8bd23af5a3522dc5f0feccf593ca48 = L.geoJson(null, {
+                onEachFeature: geo_json_da8bd23af5a3522dc5f0feccf593ca48_onEachFeature,
+            
+                style: geo_json_da8bd23af5a3522dc5f0feccf593ca48_styler,
+            ...{
+}
+        });
+
+        function geo_json_da8bd23af5a3522dc5f0feccf593ca48_add (data) {
+            geo_json_da8bd23af5a3522dc5f0feccf593ca48
+                .addData(data);
+        }
+            geo_json_da8bd23af5a3522dc5f0feccf593ca48_add({"bbox": [40.63006, 30.13076, 50.4471, 56.67718], "features": [{"bbox": [40.63006, 30.13076, 50.4471, 56.67718], "geometry": {"coordinates": [[[50.4471, 56.27325], [45.87972, 41.39981], [43.20798, 30.13076], [40.63006, 30.53477], [42.90128, 41.79051], [46.41719, 56.67718], [50.4471, 56.27325]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_185cc8265f5b88ca6ab3f388d514680c = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_e943680e1e0e89129029cf15e2d2566f = $(`<div id="html_e943680e1e0e89129029cf15e2d2566f" style="width: 100.0%; height: 100.0%;"><b>Sentinel-1</b><br>Platform: S1D<br>Relative Orbit: 152<br>Collection Date & UTC Time (P = past):<br>2026-12-07 03:03:52 (P), 2026-12-19 03:03:52 (P), 2026-12-31 03:03:52<br>AOI % Overlap: 100.00</div>`)[0];
+                popup_185cc8265f5b88ca6ab3f388d514680c.setContent(html_e943680e1e0e89129029cf15e2d2566f);
+            
+        
+
+        geo_json_da8bd23af5a3522dc5f0feccf593ca48.bindPopup(popup_185cc8265f5b88ca6ab3f388d514680c)
+        ;
+
+        
+    
+    
+            geo_json_da8bd23af5a3522dc5f0feccf593ca48.addTo(feature_group_9fb7f54aa0cbbe4733d54087de575a7d);
+        
+    
+        function geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#ddc11c", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5 = L.geoJson(null, {
+                onEachFeature: geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5_onEachFeature,
+            
+                style: geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5_styler,
+            ...{
+}
+        });
+
+        function geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5_add (data) {
+            geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5
+                .addData(data);
+        }
+            geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5_add({"bbox": [40.66253, 30.29705, 46.80742, 45.2857], "features": [{"bbox": [40.66253, 30.29705, 46.80742, 45.2857], "geometry": {"coordinates": [[[46.80742, 44.89618], [46.47325, 43.66396], [43.2449, 30.29705], [40.66253, 30.70079], [43.38376, 44.05369], [43.6519, 45.2857], [46.80742, 44.89618]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_2cd00d289411a3d5813d60d32981f160 = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_bced1c0971bdd24efcde7d6068dbc443 = $(`<div id="html_bced1c0971bdd24efcde7d6068dbc443" style="width: 100.0%; height: 100.0%;"><b>Sentinel-1</b><br>Platform: S1C<br>Relative Orbit: 152<br>Collection Date & UTC Time (P = past):<br>2026-12-13 03:06:52 (P), 2026-12-25 03:06:52, 2027-01-06 03:06:52<br>AOI % Overlap: 100.00</div>`)[0];
+                popup_2cd00d289411a3d5813d60d32981f160.setContent(html_bced1c0971bdd24efcde7d6068dbc443);
+            
+        
+
+        geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5.bindPopup(popup_2cd00d289411a3d5813d60d32981f160)
+        ;
+
+        
+    
+    
+            geo_json_65b28c2c4c92730fb8a43ae5f07f9cb5.addTo(feature_group_9fb7f54aa0cbbe4733d54087de575a7d);
+        
+    
+        function geo_json_83945f954102985153100edc39067a96_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#419021", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_83945f954102985153100edc39067a96_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_83945f954102985153100edc39067a96 = L.geoJson(null, {
+                onEachFeature: geo_json_83945f954102985153100edc39067a96_onEachFeature,
+            
+                style: geo_json_83945f954102985153100edc39067a96_styler,
+            ...{
+}
+        });
+
+        function geo_json_83945f954102985153100edc39067a96_add (data) {
+            geo_json_83945f954102985153100edc39067a96
+                .addData(data);
+        }
+            geo_json_83945f954102985153100edc39067a96_add({"bbox": [42.42471, 5.85173, 51.85315, 39.54655], "features": [{"bbox": [42.42471, 5.85173, 51.85315, 39.54655], "geometry": {"coordinates": [[[49.6247, 5.85173], [48.82828, 9.70821], [45.03533, 27.8367], [42.42471, 39.1542], [45.30468, 39.54655], [47.55545, 28.24467], [51.07965, 10.15651], [51.85315, 6.31032], [49.6247, 5.85173]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_0f51e6f5387721fe92f05d2cf3b8d494 = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_1a6c27890836f895d21c44d14596accb = $(`<div id="html_1a6c27890836f895d21c44d14596accb" style="width: 100.0%; height: 100.0%;"><b>Sentinel-1</b><br>Platform: S1D<br>Relative Orbit: 72<br>Collection Date & UTC Time (P = past):<br>2026-12-13 14:51:57 (P), 2026-12-25 14:51:57, 2027-01-06 14:51:57<br>AOI % Overlap: 93.02</div>`)[0];
+                popup_0f51e6f5387721fe92f05d2cf3b8d494.setContent(html_1a6c27890836f895d21c44d14596accb);
+            
+        
+
+        geo_json_83945f954102985153100edc39067a96.bindPopup(popup_0f51e6f5387721fe92f05d2cf3b8d494)
+        ;
+
+        
+    
+    
+            geo_json_83945f954102985153100edc39067a96.addTo(feature_group_9fb7f54aa0cbbe4733d54087de575a7d);
+        
+    
+        function geo_json_147c0e79a3c01d9ac289ba2bb9877022_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#138f5a", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_147c0e79a3c01d9ac289ba2bb9877022_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_147c0e79a3c01d9ac289ba2bb9877022 = L.geoJson(null, {
+                onEachFeature: geo_json_147c0e79a3c01d9ac289ba2bb9877022_onEachFeature,
+            
+                style: geo_json_147c0e79a3c01d9ac289ba2bb9877022_styler,
+            ...{
+}
+        });
+
+        function geo_json_147c0e79a3c01d9ac289ba2bb9877022_add (data) {
+            geo_json_147c0e79a3c01d9ac289ba2bb9877022
+                .addData(data);
+        }
+            geo_json_147c0e79a3c01d9ac289ba2bb9877022_add({"bbox": [35.6877, 38.5349, 43.37484, 55.4573], "features": [{"bbox": [35.6877, 38.5349, 43.37484, 55.4573], "geometry": {"coordinates": [[[40.52012, 38.5349], [35.6877, 55.05679], [39.594, 55.4573], [43.37484, 38.9278], [40.52012, 38.5349]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_85b28db753b1382a6afd3964266dad7f = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_2a21d3994b29ff5e2f4331e45f030c47 = $(`<div id="html_2a21d3994b29ff5e2f4331e45f030c47" style="width: 100.0%; height: 100.0%;"><b>Sentinel-1</b><br>Platform: S1C<br>Relative Orbit: 145<br>Collection Date & UTC Time (P = past):<br>2027-01-05 15:09:02, 2026-12-12 15:09:02 (P), 2026-12-24 15:09:02<br>AOI % Overlap: 5.41</div>`)[0];
+                popup_85b28db753b1382a6afd3964266dad7f.setContent(html_2a21d3994b29ff5e2f4331e45f030c47);
+            
+        
+
+        geo_json_147c0e79a3c01d9ac289ba2bb9877022.bindPopup(popup_85b28db753b1382a6afd3964266dad7f)
+        ;
+
+        
+    
+    
+            geo_json_147c0e79a3c01d9ac289ba2bb9877022.addTo(feature_group_9fb7f54aa0cbbe4733d54087de575a7d);
+        
+    
+        function geo_json_c38c18c21199d9251197afd63c6d86ed_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1368a8", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_c38c18c21199d9251197afd63c6d86ed_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_c38c18c21199d9251197afd63c6d86ed = L.geoJson(null, {
+                onEachFeature: geo_json_c38c18c21199d9251197afd63c6d86ed_onEachFeature,
+            
+                style: geo_json_c38c18c21199d9251197afd63c6d86ed_styler,
+            ...{
+}
+        });
+
+        function geo_json_c38c18c21199d9251197afd63c6d86ed_add (data) {
+            geo_json_c38c18c21199d9251197afd63c6d86ed
+                .addData(data);
+        }
+            geo_json_c38c18c21199d9251197afd63c6d86ed_add({"bbox": [35.6877, 38.5349, 43.37484, 55.4573], "features": [{"bbox": [35.6877, 38.5349, 43.37484, 55.4573], "geometry": {"coordinates": [[[40.52012, 38.5349], [36.66544, 52.24409], [35.6877, 55.05679], [39.594, 55.4573], [40.31892, 52.63874], [43.37484, 38.9278], [40.52012, 38.5349]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_f84b8c72687e518173878a6aeec91f65 = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_3d7cc015397072b7d25ba4896b936419 = $(`<div id="html_3d7cc015397072b7d25ba4896b936419" style="width: 100.0%; height: 100.0%;"><b>Sentinel-1</b><br>Platform: S1D<br>Relative Orbit: 145<br>Collection Date & UTC Time (P = past):<br>2026-12-06 15:09:12 (P), 2026-12-18 15:09:12 (P), 2026-12-30 15:09:12<br>AOI % Overlap: 5.32</div>`)[0];
+                popup_f84b8c72687e518173878a6aeec91f65.setContent(html_3d7cc015397072b7d25ba4896b936419);
+            
+        
+
+        geo_json_c38c18c21199d9251197afd63c6d86ed.bindPopup(popup_f84b8c72687e518173878a6aeec91f65)
+        ;
+
+        
+    
+    
+            geo_json_c38c18c21199d9251197afd63c6d86ed.addTo(feature_group_9fb7f54aa0cbbe4733d54087de575a7d);
+        
+    
+        function geo_json_b403f4320537422a8eed1465fa92785a_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#371b7d", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_b403f4320537422a8eed1465fa92785a_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_b403f4320537422a8eed1465fa92785a = L.geoJson(null, {
+                onEachFeature: geo_json_b403f4320537422a8eed1465fa92785a_onEachFeature,
+            
+                style: geo_json_b403f4320537422a8eed1465fa92785a_styler,
+            ...{
+}
+        });
+
+        function geo_json_b403f4320537422a8eed1465fa92785a_add (data) {
+            geo_json_b403f4320537422a8eed1465fa92785a
+                .addData(data);
+        }
+            geo_json_b403f4320537422a8eed1465fa92785a_add({"bbox": [38.77988, 31.18802, 46.46933, 51.1287], "features": [{"bbox": [38.77988, 31.18802, 46.46933, 51.1287], "geometry": {"coordinates": [[[46.46933, 50.73617], [42.79881, 37.27775], [41.38671, 31.18802], [38.77988, 31.59033], [39.99298, 37.6719], [42.93502, 51.1287], [46.46933, 50.73617]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_ff570ca70b9695c4da70a8a997a2742c = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_1090705857665a5723ab02d2ddaf88db = $(`<div id="html_1090705857665a5723ab02d2ddaf88db" style="width: 100.0%; height: 100.0%;"><b>Sentinel-1</b><br>Platform: S1C<br>Relative Orbit: 50<br>Collection Date & UTC Time (P = past):<br>2026-12-06 03:13:28 (P), 2026-12-18 03:13:28 (P), 2026-12-30 03:13:28<br>AOI % Overlap: 0.65</div>`)[0];
+                popup_ff570ca70b9695c4da70a8a997a2742c.setContent(html_1090705857665a5723ab02d2ddaf88db);
+            
+        
+
+        geo_json_b403f4320537422a8eed1465fa92785a.bindPopup(popup_ff570ca70b9695c4da70a8a997a2742c)
+        ;
+
+        
+    
+    
+            geo_json_b403f4320537422a8eed1465fa92785a.addTo(feature_group_9fb7f54aa0cbbe4733d54087de575a7d);
+        
+    
+        function geo_json_4579f62f0fd556a2e730fbc7f93fa183_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#bb15a3", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_4579f62f0fd556a2e730fbc7f93fa183_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_4579f62f0fd556a2e730fbc7f93fa183 = L.geoJson(null, {
+                onEachFeature: geo_json_4579f62f0fd556a2e730fbc7f93fa183_onEachFeature,
+            
+                style: geo_json_4579f62f0fd556a2e730fbc7f93fa183_styler,
+            ...{
+}
+        });
+
+        function geo_json_4579f62f0fd556a2e730fbc7f93fa183_add (data) {
+            geo_json_4579f62f0fd556a2e730fbc7f93fa183
+                .addData(data);
+        }
+            geo_json_4579f62f0fd556a2e730fbc7f93fa183_add({"bbox": [38.87783, 31.68679, 48.47547, 56.90094], "features": [{"bbox": [38.87783, 31.68679, 48.47547, 56.90094], "geometry": {"coordinates": [[[48.47547, 56.49631], [47.2132, 53.00221], [42.26054, 35.00798], [41.49882, 31.68679], [38.87783, 32.08832], [39.53586, 35.40481], [43.49554, 53.39816], [44.42187, 56.90094], [48.47547, 56.49631]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_f8e9cde5f15db61e6852370d0f2426d9 = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_acbf93e5ac543cfa5715f55fe9a9ebac = $(`<div id="html_acbf93e5ac543cfa5715f55fe9a9ebac" style="width: 100.0%; height: 100.0%;"><b>Sentinel-1</b><br>Platform: S1D<br>Relative Orbit: 50<br>Collection Date & UTC Time (P = past):<br>2026-12-12 03:12:02 (P), 2026-12-24 03:12:02, 2027-01-05 03:12:02<br>AOI % Overlap: 0.00</div>`)[0];
+                popup_f8e9cde5f15db61e6852370d0f2426d9.setContent(html_acbf93e5ac543cfa5715f55fe9a9ebac);
+            
+        
+
+        geo_json_4579f62f0fd556a2e730fbc7f93fa183.bindPopup(popup_f8e9cde5f15db61e6852370d0f2426d9)
+        ;
+
+        
+    
+    
+            geo_json_4579f62f0fd556a2e730fbc7f93fa183.addTo(feature_group_9fb7f54aa0cbbe4733d54087de575a7d);
+        
+    
+            feature_group_9fb7f54aa0cbbe4733d54087de575a7d.addTo(map_f4b2cfa95c6104a4bf9b88bd750518e7);
+        
+    
+            var feature_group_380cf388f6f8d08ed88fb3fb180ace43 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_d814bef2cd39e8ce5f1265acddee8ddc_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#8d1616", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_d814bef2cd39e8ce5f1265acddee8ddc_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_d814bef2cd39e8ce5f1265acddee8ddc = L.geoJson(null, {
+                onEachFeature: geo_json_d814bef2cd39e8ce5f1265acddee8ddc_onEachFeature,
+            
+                style: geo_json_d814bef2cd39e8ce5f1265acddee8ddc_styler,
+            ...{
+}
+        });
+
+        function geo_json_d814bef2cd39e8ce5f1265acddee8ddc_add (data) {
+            geo_json_d814bef2cd39e8ce5f1265acddee8ddc
+                .addData(data);
+        }
+            geo_json_d814bef2cd39e8ce5f1265acddee8ddc_add({"bbox": [42.066562278933645, 37.19245320019397, 45.66576459107241, 39.97153195941793], "features": [{"bbox": [42.066562278933645, 37.19245320019397, 45.66576459107241, 39.97153195941793], "geometry": {"coordinates": [[[45.66576459107241, 37.87821991832877], [44.80706142970256, 37.66803310098423], [44.2915383324082, 37.538254247252944], [42.967431523560286, 37.19245320019397], [42.7472018766717, 37.71135373900591], [42.52371231491568, 38.22979259347778], [42.29686596699368, 38.74775605006217], [42.066562278933645, 39.26522988710044], [43.42546257858493, 39.62171218498611], [43.954890837135146, 39.75533489605273], [44.83718672905477, 39.97153195941793], [45.04879308189288, 39.44875909036479], [45.257363660916035, 38.925608958086286], [45.46299111603326, 38.40209241412632], [45.66576459107241, 37.87821991832877]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_c728a9f09d9f9a48e038ea140949b8da = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_b2107dad7bb7457efd2fcaabc263f67d = $(`<div id="html_b2107dad7bb7457efd2fcaabc263f67d" style="width: 100.0%; height: 100.0%;"><b>NISAR</b><br>Direction: Ascending (02:10 UTC)<br>Track: 13<br>Frame: 21<br>Acquisition Dates (P = past):<br>2026-12-12 (P), 2026-12-24<br>AOI % Overlap: 100.00</div>`)[0];
+                popup_c728a9f09d9f9a48e038ea140949b8da.setContent(html_b2107dad7bb7457efd2fcaabc263f67d);
+            
+        
+
+        geo_json_d814bef2cd39e8ce5f1265acddee8ddc.bindPopup(popup_c728a9f09d9f9a48e038ea140949b8da)
+        ;
+
+        
+    
+    
+            geo_json_d814bef2cd39e8ce5f1265acddee8ddc.addTo(feature_group_380cf388f6f8d08ed88fb3fb180ace43);
+        
+    
+        function geo_json_d3f550e628cad29de1b103eb83aa9610_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#93b11a", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_d3f550e628cad29de1b103eb83aa9610_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_d3f550e628cad29de1b103eb83aa9610 = L.geoJson(null, {
+                onEachFeature: geo_json_d3f550e628cad29de1b103eb83aa9610_onEachFeature,
+            
+                style: geo_json_d3f550e628cad29de1b103eb83aa9610_styler,
+            ...{
+}
+        });
+
+        function geo_json_d3f550e628cad29de1b103eb83aa9610_add (data) {
+            geo_json_d3f550e628cad29de1b103eb83aa9610
+                .addData(data);
+        }
+            geo_json_d3f550e628cad29de1b103eb83aa9610_add({"bbox": [42.35277543032401, 37.192279345678394, 45.95195305061817, 39.97143638181943], "features": [{"bbox": [42.35277543032401, 37.192279345678394, 45.95195305061817, 39.97143638181943], "geometry": {"coordinates": [[[43.18137036189812, 39.97143638181943], [44.06365350953965, 39.75522301845829], [44.59307387534116, 39.6215905870258], [45.95195305061817, 39.26508357113776], [45.721654327656914, 38.747602249042195], [45.49481275171752, 38.22963170609037], [45.27132776965285, 37.71118616117504], [45.051102520877976, 37.192279345678394], [43.72699890741849, 37.538111375364714], [43.21147692685458, 37.66790220055938], [42.35277543032401, 37.87810885461727], [42.5555532737984, 38.40198469671552], [42.761185033310035, 38.92550494566769], [42.96975984545814, 39.44865912362958], [43.18137036189812, 39.97143638181943]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_cb8751675b8207fb61f5b3f0d2364cdd = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_bbcb404151562f5488257ea361943db2 = $(`<div id="html_bbcb404151562f5488257ea361943db2" style="width: 100.0%; height: 100.0%;"><b>NISAR</b><br>Direction: Descending (15:57 UTC)<br>Track: 21<br>Frame: 69<br>Acquisition Dates (P = past):<br>2026-12-12 (P), 2026-12-24<br>AOI % Overlap: 100.00</div>`)[0];
+                popup_cb8751675b8207fb61f5b3f0d2364cdd.setContent(html_bbcb404151562f5488257ea361943db2);
+            
+        
+
+        geo_json_d3f550e628cad29de1b103eb83aa9610.bindPopup(popup_cb8751675b8207fb61f5b3f0d2364cdd)
+        ;
+
+        
+    
+    
+            geo_json_d3f550e628cad29de1b103eb83aa9610.addTo(feature_group_380cf388f6f8d08ed88fb3fb180ace43);
+        
+    
+        function geo_json_abbaa671657c575548a3c2b6dd0b1795_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#30c36b", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_abbaa671657c575548a3c2b6dd0b1795_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_abbaa671657c575548a3c2b6dd0b1795 = L.geoJson(null, {
+                onEachFeature: geo_json_abbaa671657c575548a3c2b6dd0b1795_onEachFeature,
+            
+                style: geo_json_abbaa671657c575548a3c2b6dd0b1795_styler,
+            ...{
+}
+        });
+
+        function geo_json_abbaa671657c575548a3c2b6dd0b1795_add (data) {
+            geo_json_abbaa671657c575548a3c2b6dd0b1795
+                .addData(data);
+        }
+            geo_json_abbaa671657c575548a3c2b6dd0b1795_add({"bbox": [40.27189209622095, 37.19226497225376, 43.871074139519635, 39.971425586693236], "features": [{"bbox": [40.27189209622095, 37.19226497225376, 43.871074139519635, 39.971425586693236], "geometry": {"coordinates": [[[41.10049793677083, 39.971425586693236], [41.98277909742982, 39.75521040677001], [42.51219823674537, 39.621576897951215], [43.871074139519635, 39.265067164865584], [43.64077235929785, 38.74758638085441], [43.41392776542691, 38.22961635477422], [43.190439807585804, 37.711171312757706], [42.97021161834051, 37.19226497225376], [41.64611181729274, 37.53809935829321], [41.130591268269754, 37.66789112629909], [40.27189209622095, 37.8780993793461], [40.474672608562436, 38.4019749221232], [40.68030707304951, 38.92549484553553], [40.88888463266922, 39.44864868573954], [41.10049793677083, 39.971425586693236]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_da8f5b133f092342432b1212dbd99e55 = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_de5e2b2770b13d3ffccca25ba5e3b47b = $(`<div id="html_de5e2b2770b13d3ffccca25ba5e3b47b" style="width: 100.0%; height: 100.0%;"><b>NISAR</b><br>Direction: Descending (16:05 UTC)<br>Track: 122<br>Frame: 69<br>Acquisition Dates (P = past):<br>2026-12-07 (P), 2026-12-19 (P)<br>AOI % Overlap: 44.31</div>`)[0];
+                popup_da8f5b133f092342432b1212dbd99e55.setContent(html_de5e2b2770b13d3ffccca25ba5e3b47b);
+            
+        
+
+        geo_json_abbaa671657c575548a3c2b6dd0b1795.bindPopup(popup_da8f5b133f092342432b1212dbd99e55)
+        ;
+
+        
+    
+    
+            geo_json_abbaa671657c575548a3c2b6dd0b1795.addTo(feature_group_380cf388f6f8d08ed88fb3fb180ace43);
+        
+    
+        function geo_json_bccc5bbfe1b10ac78fcf68ee9559b381_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#224e8f", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_bccc5bbfe1b10ac78fcf68ee9559b381_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_bccc5bbfe1b10ac78fcf68ee9559b381 = L.geoJson(null, {
+                onEachFeature: geo_json_bccc5bbfe1b10ac78fcf68ee9559b381_onEachFeature,
+            
+                style: geo_json_bccc5bbfe1b10ac78fcf68ee9559b381_styler,
+            ...{
+}
+        });
+
+        function geo_json_bccc5bbfe1b10ac78fcf68ee9559b381_add (data) {
+            geo_json_bccc5bbfe1b10ac78fcf68ee9559b381
+                .addData(data);
+        }
+            geo_json_bccc5bbfe1b10ac78fcf68ee9559b381_add({"bbox": [39.98560223588916, 37.19244524167411, 43.584809393053945, 39.97152666516213], "features": [{"bbox": [39.98560223588916, 37.19244524167411, 43.584809393053945, 39.97152666516213], "geometry": {"coordinates": [[[43.584809393053945, 37.87821504599758], [42.726105614048535, 37.66802727009869], [42.21058214322287, 37.53824783081393], [40.88647435627447, 37.19244524167411], [40.666243981476796, 37.71134564568264], [40.44275369713415, 38.22978436558644], [40.21590663301887, 38.74774768778303], [39.98560223588916, 39.26522139044576], [41.34450347790774, 39.621705288185744], [41.87393209779285, 39.75532860690037], [42.756228589263856, 39.97152666516213], [42.96783567926347, 39.44875390315605], [43.17640699460399, 38.925603876587694], [43.38203518479721, 38.402087437456295], [43.584809393053945, 37.87821504599758]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_e1436d700499f531545582ebbff233ac = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_9efbea8f523b828c26c6ff3265806a7f = $(`<div id="html_9efbea8f523b828c26c6ff3265806a7f" style="width: 100.0%; height: 100.0%;"><b>NISAR</b><br>Direction: Ascending (02:18 UTC)<br>Track: 114<br>Frame: 21<br>Acquisition Dates (P = past):<br>2026-12-07 (P), 2026-12-19 (P), 2026-12-31<br>AOI % Overlap: 3.00</div>`)[0];
+                popup_e1436d700499f531545582ebbff233ac.setContent(html_9efbea8f523b828c26c6ff3265806a7f);
+            
+        
+
+        geo_json_bccc5bbfe1b10ac78fcf68ee9559b381.bindPopup(popup_e1436d700499f531545582ebbff233ac)
+        ;
+
+        
+    
+    
+            geo_json_bccc5bbfe1b10ac78fcf68ee9559b381.addTo(feature_group_380cf388f6f8d08ed88fb3fb180ace43);
+        
+    
+        function geo_json_5770928d3ba41c74c35ae26669a98238_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#82219a", "fillOpacity": 0.3, "weight": 2};
+            }
+        }
+
+        function geo_json_5770928d3ba41c74c35ae26669a98238_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_5770928d3ba41c74c35ae26669a98238 = L.geoJson(null, {
+                onEachFeature: geo_json_5770928d3ba41c74c35ae26669a98238_onEachFeature,
+            
+                style: geo_json_5770928d3ba41c74c35ae26669a98238_styler,
+            ...{
+}
+        });
+
+        function geo_json_5770928d3ba41c74c35ae26669a98238_add (data) {
+            geo_json_5770928d3ba41c74c35ae26669a98238
+                .addData(data);
+        }
+            geo_json_5770928d3ba41c74c35ae26669a98238_add({"bbox": [43.24329147619189, 39.149742294993665, 46.96570242761584, 41.9453339102377], "features": [{"bbox": [43.24329147619189, 39.149742294993665, 46.96570242761584, 41.9453339102377], "geometry": {"coordinates": [[[46.96570242761584, 39.85484676183062], [46.08478216683664, 39.63900091726971], [45.556164190742614, 39.505602491282396], [44.19928963492666, 39.149742294993665], [43.96588798312331, 39.667577823241245], [43.728829942698205, 40.18489560184135], [43.48800331017296, 40.70167978657953], [43.24329147619189, 41.21791391556847], [44.63808395251296, 41.58535455292014], [45.181883714435756, 41.7229338318077], [46.08859608561686, 41.9453339102377], [46.31291200350099, 41.423334825090606], [46.53379705851323, 40.90091229314559], [46.75135927225204, 40.378078902833124], [46.96570242761584, 39.85484676183062]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_1526fd53c96a0f9d0a942f970337fa5c = L.popup({
+  "maxWidth": 600,
+});
+
+        
+            
+                var html_060ad8cb4ebe68fcc7c430b6c9426d7e = $(`<div id="html_060ad8cb4ebe68fcc7c430b6c9426d7e" style="width: 100.0%; height: 100.0%;"><b>NISAR</b><br>Direction: Ascending (02:02 UTC)<br>Track: 85<br>Frame: 22<br>Acquisition Dates (P = past):<br>2026-12-17 (P), 2026-12-29<br>AOI % Overlap: 2.19</div>`)[0];
+                popup_1526fd53c96a0f9d0a942f970337fa5c.setContent(html_060ad8cb4ebe68fcc7c430b6c9426d7e);
+            
+        
+
+        geo_json_5770928d3ba41c74c35ae26669a98238.bindPopup(popup_1526fd53c96a0f9d0a942f970337fa5c)
+        ;
+
+        
+    
+    
+            geo_json_5770928d3ba41c74c35ae26669a98238.addTo(feature_group_380cf388f6f8d08ed88fb3fb180ace43);
+        
+    
+            feature_group_380cf388f6f8d08ed88fb3fb180ace43.addTo(map_f4b2cfa95c6104a4bf9b88bd750518e7);
+        
+    
+        function geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillOpacity": 0.0, "weight": 2};
+            }
+        }
+
+        function geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f = L.geoJson(null, {
+                onEachFeature: geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f_onEachFeature,
+            
+                style: geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f_styler,
+            ...{
+}
+        });
+
+        function geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f_add (data) {
+            geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f
+                .addData(data);
+        }
+            geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f_add({"bbox": [43.2259, 38.41, 44.2259, 39.41], "features": [{"bbox": [43.2259, 38.41, 44.2259, 39.41], "geometry": {"coordinates": [[[44.2259, 38.41], [44.2259, 39.41], [43.2259, 39.41], [43.2259, 38.41], [44.2259, 38.41]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f.addTo(map_f4b2cfa95c6104a4bf9b88bd750518e7);
+        
+    
+            var layer_control_8da1fe9ad75a2f5f191a9cad463db73f_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_d2b18c4657dc90940b7334d042fd8d9b,
+                },
+                overlays :  {
+                    "Sentinel-1" : feature_group_9fb7f54aa0cbbe4733d54087de575a7d,
+                    "NISAR" : feature_group_380cf388f6f8d08ed88fb3fb180ace43,
+                    "AOI" : geo_json_71ea3dcc2d8b4b5d3d2e2ed84fda127f,
+                },
+            };
+            let layer_control_8da1fe9ad75a2f5f191a9cad463db73f = L.control.layers(
+                layer_control_8da1fe9ad75a2f5f191a9cad463db73f_layers.base_layers,
+                layer_control_8da1fe9ad75a2f5f191a9cad463db73f_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_f4b2cfa95c6104a4bf9b88bd750518e7);
+
+        
+    
+                    L.Popup.prototype.options.autoClose = false;
+                    L.Popup.prototype.options.closeOnClick = false;
+                    var _lastStationPopup = null;
+                    var _lastOverpassPopup = null;
+                    var _map = figure_0343044e55b507fa2e4ec467a02a596c;
+
+                    _map.on('popupopen', function(e) {
+                        var source = e.layer || e.sourceTarget;
+                        var isMarker = source && source instanceof L.Marker;
+                        if (isMarker) {
+                            if (_lastStationPopup && _lastStationPopup !== e.popup) {
+                                _map.removeLayer(_lastStationPopup);
+                            }
+                            _lastStationPopup = e.popup;
+                        } else {
+                            if (_lastOverpassPopup && _lastOverpassPopup !== e.popup) {
+                                _map.removeLayer(_lastOverpassPopup);
+                            }
+                            _lastOverpassPopup = e.popup;
+                        }
+                    });
+                
+</script>
+</html>

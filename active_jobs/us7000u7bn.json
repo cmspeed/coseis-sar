@@ -1,0 +1,87 @@
+{
+    "title": "m_58_34_km_ese_of_ercis_turkey",
+    "time": 1797716182332,
+    "aoi": {
+        "type": "Polygon",
+        "coordinates": [
+            [
+                [
+                    43.2259,
+                    38.41
+                ],
+                [
+                    44.2259,
+                    38.41
+                ],
+                [
+                    44.2259,
+                    39.41
+                ],
+                [
+                    43.2259,
+                    39.41
+                ],
+                [
+                    43.2259,
+                    38.41
+                ]
+            ]
+        ]
+    },
+    "tracks": {
+        "DESCENDING_50": {
+            "flight_direction": "DESCENDING",
+            "path_number": 50,
+            "frame_numbers": [
+                460,
+                461
+            ],
+            "partial_job_file": "job_m_58_34_km_ese_of_ercis_turkey_DESCENDING_50_partial.json",
+            "reference_date": "2026-12-18",
+            "status": "AWAITING_POST_SEISMIC"
+        },
+        "DESCENDING_79": {
+            "flight_direction": "DESCENDING",
+            "path_number": 79,
+            "frame_numbers": [
+                464
+            ],
+            "partial_job_file": "job_m_58_34_km_ese_of_ercis_turkey_DESCENDING_79_partial.json",
+            "reference_date": "2026-12-14",
+            "status": "AWAITING_POST_SEISMIC"
+        },
+        "DESCENDING_152": {
+            "flight_direction": "DESCENDING",
+            "path_number": 152,
+            "frame_numbers": [
+                465,
+                467,
+                460,
+                462
+            ],
+            "partial_job_file": "job_m_58_34_km_ese_of_ercis_turkey_DESCENDING_152_partial.json",
+            "reference_date": "2026-12-13",
+            "status": "AWAITING_POST_SEISMIC"
+        },
+        "ASCENDING_72": {
+            "flight_direction": "ASCENDING",
+            "path_number": 72,
+            "frame_numbers": [
+                122
+            ],
+            "partial_job_file": "job_m_58_34_km_ese_of_ercis_turkey_ASCENDING_72_partial.json",
+            "reference_date": "2026-12-13",
+            "status": "AWAITING_POST_SEISMIC"
+        },
+        "ASCENDING_145": {
+            "flight_direction": "ASCENDING",
+            "path_number": 145,
+            "frame_numbers": [
+                125
+            ],
+            "partial_job_file": "job_m_58_34_km_ese_of_ercis_turkey_ASCENDING_145_partial.json",
+            "reference_date": "2026-12-12",
+            "status": "AWAITING_POST_SEISMIC"
+        }
+    }
+}
