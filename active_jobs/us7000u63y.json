@@ -48,10 +48,11 @@
             ],
             "partial_job_file": "job_m_57_46_km_ene_of_ossora_russia_ASCENDING_96_partial.json",
             "reference_date": "2026-12-03",
-            "status": "FAILED_NEEDS_ATTENTION",
-            "processing_status": "Failed: Command '['conda', 'run', '-n', 'topsapp_env_trappist_python11', 'taskset', '-c', '0-16', 'isce2_topsapp', '--reference-scenes', 'S1D_IW_SLC__1SDV_20261215T063637_20261215T063707_005912_00B683_A103', '--secondary-scenes', 'S1D_IW_SLC__1SDV_20261203T063637_20261203T063708_005737_00B077_325B', '--frame-id', '-1', '--estimate-ionosphere-delay', 'True', '--esd-coherence-threshold', '-1', '--compute-solid-earth-tide', 'True', '--goldstein-filter-power', '0.5', '--output-resolution', '30', '--unfiltered-coherence', 'True', '--dense-offsets', 'True', '++process', 'coseis_sar']' returned non-zero exit status 1.",
+            "status": "READY_FOR_EMAIL",
+            "orbits": "restituted",
+            "processing_status": "Success",
             "dates": "2026-12-03 (Pre) - 2026-12-15 (Post)",
-            "location": "<data>/m_57_46_km_ene_of_ossora_russia/ASCENDING096/coseismic/ASCENDING096_20261203_20261215"
+            "location": "<archive>/URGENT_RESPONSE/2026/m_57_46_km_ene_of_ossora_russia_us7000u63y/S1-COSEIS_SAR_UR-A-R-096-tops-20261215_20261203-063652-00163E_00059N-PP-96d4-v1_0_0"
         },
         "DESCENDING_89": {
             "flight_direction": "DESCENDING",
@@ -62,10 +63,11 @@
             ],
             "partial_job_file": "job_m_57_46_km_ene_of_ossora_russia_DESCENDING_89_partial.json",
             "reference_date": "2026-12-02",
-            "status": "FAILED_NEEDS_ATTENTION",
-            "processing_status": "Failed: Command '['conda', 'run', '-n', 'topsapp_env_trappist_python11', 'taskset', '-c', '0-16', 'isce2_topsapp', '--reference-scenes', 'S1D_IW_SLC__1SDV_20261214T192146_20261214T192213_005905_00B654_0B3C S1D_IW_SLC__1SDV_20261214T192211_20261214T192237_005905_00B654_601D', '--secondary-scenes', 'S1D_IW_SLC__1SDV_20261202T192212_20261202T192238_005730_00B045_45A8 S1D_IW_SLC__1SDV_20261202T192147_20261202T192214_005730_00B045_9A58', '--frame-id', '-1', '--estimate-ionosphere-delay', 'True', '--esd-coherence-threshold', '-1', '--compute-solid-earth-tide', 'True', '--goldstein-filter-power', '0.5', '--output-resolution', '30', '--unfiltered-coherence', 'True', '--dense-offsets', 'True', '++process', 'coseis_sar']' returned non-zero exit status 1.",
+            "status": "READY_FOR_EMAIL",
+            "orbits": "restituted",
+            "processing_status": "Success",
             "dates": "2026-12-02 (Pre) - 2026-12-14 (Post)",
-            "location": "<data>/m_57_46_km_ene_of_ossora_russia/DESCENDING089/coseismic/DESCENDING089_20261202_20261214"
+            "location": "<archive>/URGENT_RESPONSE/2026/m_57_46_km_ene_of_ossora_russia_us7000u63y/S1-COSEIS_SAR_UR-D-R-089-tops-20261214_20261202-192211-00162E_00058N-PP-c9e1-v1_0_0"
         }
     }
 }
