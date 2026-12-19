@@ -39,35 +39,6 @@
             "partial_job_file": "job_m_57_46_km_ene_of_ossora_russia_ASCENDING_169_partial.json",
             "reference_date": "2026-12-08",
             "status": "AWAITING_POST_SEISMIC"
-        },
-        "ASCENDING_96": {
-            "flight_direction": "ASCENDING",
-            "path_number": 96,
-            "frame_numbers": [
-                194
-            ],
-            "partial_job_file": "job_m_57_46_km_ene_of_ossora_russia_ASCENDING_96_partial.json",
-            "reference_date": "2026-12-03",
-            "status": "READY_FOR_EMAIL",
-            "orbits": "restituted",
-            "processing_status": "Success",
-            "dates": "2026-12-03 (Pre) - 2026-12-15 (Post)",
-            "location": "<archive>/URGENT_RESPONSE/2026/m_57_46_km_ene_of_ossora_russia_us7000u63y/S1-COSEIS_SAR_UR-A-R-096-tops-20261215_20261203-063652-00163E_00059N-PP-96d4-v1_0_0"
-        },
-        "DESCENDING_89": {
-            "flight_direction": "DESCENDING",
-            "path_number": 89,
-            "frame_numbers": [
-                395,
-                390
-            ],
-            "partial_job_file": "job_m_57_46_km_ene_of_ossora_russia_DESCENDING_89_partial.json",
-            "reference_date": "2026-12-02",
-            "status": "READY_FOR_EMAIL",
-            "orbits": "restituted",
-            "processing_status": "Success",
-            "dates": "2026-12-02 (Pre) - 2026-12-14 (Post)",
-            "location": "<archive>/URGENT_RESPONSE/2026/m_57_46_km_ene_of_ossora_russia_us7000u63y/S1-COSEIS_SAR_UR-D-R-089-tops-20261214_20261202-192211-00162E_00058N-PP-c9e1-v1_0_0"
         }
     }
 }
