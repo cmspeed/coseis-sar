@@ -81,6 +81,11 @@ if ! python -m aria_coseis.catalog sync >> "$LOG_FILE" 2>&1 9>&-; then
     echo "$(date): catalogue sync reported problems; the next run tries again." >> "$LOG_FILE"
 fi
 
+# Viewer files of the new products (aria_coseis.viewer; does nothing unless COSEIS_VIEWER_* are set)
+if ! python -u -m aria_coseis.viewer sync >> "$LOG_FILE" 2>&1 9>&-; then
+    echo "$(date): viewer files incomplete; the next run tries again." >> "$LOG_FILE"
+fi
+
 if ! flock -w 900 9; then
     echo "$(date): git is busy (precise runner); the next run will commit and push." >> "$LOG_FILE"
     exit 0

@@ -38,6 +38,11 @@ if ! python -u -m aria_coseis.catalog sync >> "$LOG_FILE" 2>&1; then
     echo "$(date): catalogue sync reported problems; the next run tries again." >> "$LOG_FILE"
 fi
 
+# Viewer files of the new products (aria_coseis.viewer; does nothing unless COSEIS_VIEWER_* are set)
+if ! python -u -m aria_coseis.viewer sync >> "$LOG_FILE" 2>&1; then
+    echo "$(date): viewer files incomplete; the next run tries again." >> "$LOG_FILE"
+fi
+
 # Notifications for the email runner: move them into the tracker folder and push, holding the
 # git lock shared with run_coseis_forward.sh
 STAGING="${COSEIS_OUTBOX_STAGING_DIR:-outputs/outbox_pending}"
