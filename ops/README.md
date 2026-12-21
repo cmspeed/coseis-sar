@@ -9,8 +9,8 @@ All runners work on the `main` branch and share the tracker in `active_jobs/`:
 | Runner | Where | Command | Does |
 |---|---|---|---|
 | Discovery and alerts | GitHub Actions, `.github/workflows/coseis-cron.yml` (minutes 0 and 50 of every hour) | `python -m aria_coseis --forward --pairing coseismic --send_email` | Queries USGS for events in the last 48 h; starts tracking significant ones; publishes overpass maps to `docs/maps/` (GitHub Pages); emails new-event alerts, processing results and the precise runner's notifications; commits with `[skip ci]` |
-| Urgent processing | Processing machine, cron → `ops/run_coseis_forward.sh` | `python -m aria_coseis --forward --pairing coseismic --resolution 30 --do_processing --process_only` | Checks ASF for post-event Sentinel-1 data for tracked events; runs topsApp (restituted orbits); places the product in the archive's `URGENT_RESPONSE/` and queues it for a precise-orbit rerun; updates the tracker and the archive's catalogue; commits with `[skip ci]` |
-| Precise-orbit reruns | Processing machine, cron → `ops/run_coseis_precise.sh` | `python -m aria_coseis --precise` | Reruns queued urgent products once precise orbits exist, for events that meet the significance criteria, and places them in `HISTORIC_EVENTS/`; updates the archive's catalogue; commits its email notifications with `[skip ci]` |
+| Urgent processing | Processing machine, cron → `ops/run_coseis_forward.sh` | `python -m aria_coseis --forward --pairing coseismic --resolution 30 --do_processing --process_only` | Checks ASF for post-event Sentinel-1 data for tracked events; runs topsApp (restituted orbits); places the product in the archive's `URGENT_RESPONSE/` and queues it for a precise-orbit rerun; updates the tracker and the archive's catalog; commits with `[skip ci]` |
+| Precise-orbit reruns | Processing machine, cron → `ops/run_coseis_precise.sh` | `python -m aria_coseis --precise` | Reruns queued urgent products once precise orbits exist, for events that meet the significance criteria, and places them in `HISTORIC_EVENTS/`; updates the archive's catalog; commits its email notifications with `[skip ci]` |
 
 Only one Action run happens at a time (a `concurrency` group). The two cron jobs share the clone, so every git step in their wrappers holds a lock (`.git/coseis-git.lock`, `flock`); processing runs without it, and each runner has its own processing lock and CPU cores, so a long rerun never delays urgent processing.
 
@@ -39,12 +39,12 @@ Precise orbits (AUX_POEORB) appear about 3 weeks after an acquisition, so the ur
 - Both runners rewrite queue entries; they take turns through a lock file on local disk (`/tmp/coseis_precise_queue.lock`, `COSEIS_QUEUE_LOCK_FILE`).
 - **Notifications:** the processing machine can't send email. The precise runner writes one JSON per placed or failed product to `outputs/outbox_pending/`; its wrapper moves them to `active_jobs/outbox/` and pushes; the next Action run emails them together to the secondary recipients and deletes them. Urgent products are reported as before, by the tracker's processing-results email.
 
-## The archive's catalogue
+## The archive's catalog
 `<archive>/catalog.json` (`aria_coseis.catalog`) lists every product in the archive, by earthquake: `products.archive` (`HISTORIC_EVENTS/`) and `products.urgent` (`URGENT_RESPONSE/`), each split into `sar` and `optical`. It is published with the archive, at the same place relative to its root.
 - After processing, both wrappers run `python -m aria_coseis.catalog sync` (its own lock on local disk, `/tmp/coseis_catalog.lock`, `COSEIS_CATALOG_LOCK_FILE`). It adds production products from the queue entries that placed them, rebuilds the urgent products and their `archive_status` from the queue, lists optical files found in `HISTORIC_EVENTS/`, and reads new earthquakes from USGS. The file is rewritten only when something changed.
-- While USGS can't be reached, products of earthquakes new to the catalogue wait for the next run. A product in the tree that the catalogue can't explain (no queue entry, say) is reported in the log ("catalogue sync reported problems") and left out until fixed.
-- `python -m aria_coseis.catalog check` compares the catalogue with the tree: every product file listed exactly once, and every listed file present.
-- Created once from the catalogue of the 2026 archive cleanup: `python -m aria_coseis.catalog init --legacy <that file>` (archived products are not listed).
+- While USGS can't be reached, products of earthquakes new to the catalog wait for the next run. A product in the tree that the catalog can't explain (no queue entry, say) is reported in the log ("catalog sync reported problems") and left out until fixed.
+- `python -m aria_coseis.catalog check` compares the catalog with the tree: every product file listed exactly once, and every listed file present.
+- Created once from the catalog of the 2026 archive cleanup: `python -m aria_coseis.catalog init --legacy <that file>` (archived products are not listed).
 - Optical products are made by hand, in the optical environment: `python -m aria_coseis.optical.netcdf <store event folder>` writes the netCDF beside the event's SAR products (a new event folder if it has none); the next sync lists it.
 
 ## Viewer files

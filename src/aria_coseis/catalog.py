@@ -1,8 +1,8 @@
 """
-The archive's catalogue, catalog.json at the archive root: every product, by earthquake, under
+The archive's catalog, catalog.json at the archive root: every product, by earthquake, under
 products.{archive,urgent}.{sar,optical}.
 
-    python -m aria_coseis.catalog init --legacy FILE   one-time, from the 2026 SAR catalogue
+    python -m aria_coseis.catalog init --legacy FILE   one-time, from the 2026 SAR catalog
     python -m aria_coseis.catalog sync                 add what the runners placed
     python -m aria_coseis.catalog check                compare with the archive tree
 """
@@ -62,7 +62,7 @@ QUEUE_STATUS = {"pending": "pending", "failed": "pending", "done": "pending"}
 
 @contextlib.contextmanager
 def locked() -> Iterator[None]:
-    """Held while the catalogue is read and rewritten (both runners sync)."""
+    """Held while the catalog is read and rewritten (both runners sync)."""
     with open(config.CATALOG_LOCK_FILE, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         try:
@@ -77,7 +77,7 @@ def load(path: str | None = None) -> dict[str, Any]:
 
 
 def save(catalog: dict[str, Any], path: str | None = None) -> bool:
-    """Write the catalogue (events in time order) if it changed; True if it was written."""
+    """Write the catalog (events in time order) if it changed; True if it was written."""
     path = path or config.catalog_path()
     catalog["events"].sort(key=lambda e: (e["time"], e["event_id"]))
     if os.path.exists(path):
@@ -111,7 +111,7 @@ def iso(ms: float) -> str:
 
 
 def to_ms(stamp: str) -> float:
-    """ISO 8601 UTC, or the 2026 catalogue's 'YYYY-MM-DD HH:MM:SS UTC' -> ms since the epoch."""
+    """ISO 8601 UTC, or the 2026 catalog's 'YYYY-MM-DD HH:MM:SS UTC' -> ms since the epoch."""
     text = stamp.replace(" UTC", "").replace("Z", "").replace(" ", "T")[:19]
     when = datetime.strptime(text, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
     return when.timestamp() * 1000
@@ -203,7 +203,7 @@ def read_sar(nc_path: str) -> dict[str, Any]:
 
 
 def read_optical(nc_path: str) -> dict[str, Any]:
-    """The attributes the catalogue lists, and the bbox, from a COSEIS_OPT product."""
+    """The attributes the catalog lists, and the bbox, from a COSEIS_OPT product."""
     import h5py
     from pyproj import CRS, Transformer
 
@@ -222,7 +222,7 @@ def read_optical(nc_path: str) -> dict[str, Any]:
 
 
 def usgs_event(event_id: str) -> dict[str, Any] | None:
-    """The event as USGS describes it now, in the catalogue's fields (without folder); None if USGS
+    """The event as USGS describes it now, in the catalog's fields (without folder); None if USGS
     cannot be reached or has no such event."""
     try:
         res = requests.get(
@@ -324,11 +324,11 @@ def optical_product(
     }
 
 
-# --- Converting the 2026 catalogue ---------------------------------------------------------------
+# --- Converting the 2026 catalog ---------------------------------------------------------------
 
 
 def convert_event(old: dict[str, Any]) -> dict[str, Any]:
-    """An event of the 2026 catalogue in the new fields (without its products)."""
+    """An event of the 2026 catalog in the new fields (without its products)."""
     epi = old["epicenter"]
     event = {
         "event_id": epi["eventid"],
@@ -368,7 +368,7 @@ def convert_event(old: dict[str, Any]) -> dict[str, Any]:
 
 
 def convert_job(old_job: dict[str, Any], event_id: str) -> tuple[str, dict[str, Any]]:
-    """(product folder, job) of a job of the 2026 catalogue."""
+    """(product folder, job) of a job of the 2026 catalog."""
     nc_url = old_job["downloads"]["product_nc_url"]
     if not nc_url.startswith(config.ARCHIVE_URL):
         raise ValueError(f"Not an archive URL: {nc_url}")
@@ -383,7 +383,7 @@ def convert_job(old_job: dict[str, Any], event_id: str) -> tuple[str, dict[str, 
 
 
 def init(legacy_path: str) -> dict[str, Any]:
-    """The catalogue from the 2026 SAR catalogue (archived products are left out), then synced."""
+    """The catalog from the 2026 SAR catalog (archived products are left out), then synced."""
     with open(legacy_path) as f:
         legacy = json.load(f)
     catalog = empty_catalog()
@@ -426,7 +426,7 @@ def load_queue() -> list[dict[str, Any]]:
 
 
 class Syncer:
-    """One sync: the catalogue's events by id, USGS lookups and the problems found."""
+    """One sync: the catalog's events by id, USGS lookups and the problems found."""
 
     def __init__(self, catalog: dict[str, Any]) -> None:
         self.catalog = catalog
@@ -436,7 +436,7 @@ class Syncer:
         self.problems: list[str] = []
 
     def event(self, event_id: str, rel_dir: str | None = None) -> dict[str, Any] | None:
-        """The catalogue's event (added from USGS if new); None while USGS cannot say."""
+        """The catalog's event (added from USGS if new); None while USGS cannot say."""
         if event_id not in self.events:
             info = usgs_event(event_id)
             if info is None:
@@ -471,14 +471,14 @@ class Syncer:
         return sequence.roles(ids, self.quakes)
 
     def read(self, rel_dir: str, known: dict[str, dict[str, Any]]) -> dict[str, Any]:
-        """read_sar of a product, reusing what the catalogue already holds for that path."""
+        """read_sar of a product, reusing what the catalog already holds for that path."""
         nc, _ = product_files(rel_dir)
         if nc in known and "bbox" in known[nc] and "orbits" in known[nc]:
             return {"bbox": known[nc]["bbox"], "orbits": known[nc]["orbits"]}
         return read_sar(os.path.join(config.ARCHIVE_DIR, nc))
 
     def archive_sar(self, queue: list[dict[str, Any]]) -> None:
-        """Archive SAR products in the tree that the catalogue lacks, from the queue."""
+        """Archive SAR products in the tree that the catalog lacks, from the queue."""
         listed = {
             p["path"] for e in self.events.values() for p in products_of(e, "archive", "sar")
         }
@@ -682,7 +682,7 @@ class Syncer:
 
 
 def sync(catalog: dict[str, Any]) -> list[str]:
-    """Bring the catalogue up to date with the tree and the precise-orbit queue (in place).
+    """Bring the catalog up to date with the tree and the precise-orbit queue (in place).
     Returns the problems found (products that cannot be listed)."""
     s = Syncer(catalog)
     queue = load_queue()
@@ -740,11 +740,11 @@ def check(catalog: dict[str, Any]) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="command", required=True)
-    p_init = sub.add_parser("init", help="convert the 2026 SAR catalogue (one-time)")
-    p_init.add_argument("--legacy", required=True, help="the 2026 catalogue (JSON)")
-    p_init.add_argument("--force", action="store_true", help="replace an existing catalogue")
+    p_init = sub.add_parser("init", help="convert the 2026 SAR catalog (one-time)")
+    p_init.add_argument("--legacy", required=True, help="the 2026 catalog (JSON)")
+    p_init.add_argument("--force", action="store_true", help="replace an existing catalog")
     sub.add_parser("sync", help="add what the runners placed")
-    sub.add_parser("check", help="compare the catalogue with the tree")
+    sub.add_parser("check", help="compare the catalog with the tree")
     args = ap.parse_args(argv)
 
     path = config.catalog_path()
@@ -757,7 +757,7 @@ def main(argv: list[str] | None = None) -> int:
             problems = check(catalog)
         elif args.command == "sync":
             if not os.path.exists(path):
-                print(f"No catalogue at {path}: run init first")
+                print(f"No catalog at {path}: run init first")
                 return 1
             catalog = load(path)
             problems = sync(catalog)

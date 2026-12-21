@@ -230,7 +230,7 @@ def deliverable_spec(
             "distance_km": far_field_km,
             "statistic": f"{statistic}, subtracted",
             "ruptures": (
-                "catalogued events with the epicentre in the product and the origin within its "
+                "cataloged events with the epicentre in the product and the origin within its "
                 "composite windows: USGS finite-fault sub-faults with >= 10 % of the peak slip, or a "
                 "circle of half the Wells & Coppersmith (1994) surface-rupture length"
             ),
@@ -575,7 +575,7 @@ def write_event_deliverable(
     """
     Write the event's deliverable from the run's per-path products with the version's mosaic
     method, recording it in the run, then apply the version's far-field correction (which needs
-    the catalogue of events, the store's events.json). Returns False when no path has a product.
+    the catalog of events, the store's events.json). Returns False when no path has a product.
     """
     files = {
         p.get("member", p["path"]): str(out_dir / p["offset_m"])
@@ -592,7 +592,7 @@ def write_event_deliverable(
     far_nodes: Callable[[int, Any, Any], Any] | None = None
     if method in mosaic.FAR_FIELD_METHODS:
         if catalog is None or not far:
-            raise ValueError(f"{method} needs the event catalogue and the far-field distance")
+            raise ValueError(f"{method} needs the event catalog and the far-field distance")
         distance_m = far["distance_km"] * 1000
 
         def beyond_far_field(epsg: int, x: Any, y: Any) -> Any:
@@ -605,7 +605,7 @@ def write_event_deliverable(
     run["deliverable_grid"] = write_deliverable(files, str(out_path), metadata, method, far_nodes)
     if far:
         if catalog is None:
-            raise ValueError("the far-field correction needs the event catalogue")
+            raise ValueError("the far-field correction needs the event catalog")
         run["far_field"] = apply_far_field(
             out_path, run, catalog, far["distance_km"], event, far.get("subtracted", True)
         )
@@ -616,7 +616,7 @@ def ruptures(
     run: dict[str, Any], catalog: dict[str, Any], event: str, epsg: int, x: Any, y: Any
 ) -> tuple[Any, list[dict[str, Any]]]:
     """
-    The rupture geometry (in the grid's UTM zone) and records of every catalogued event inside the
+    The rupture geometry (in the grid's UTM zone) and records of every cataloged event inside the
     grid (node centres x, y) and within the run's composite windows, plus the event itself.
     """
     from pyproj import Transformer

@@ -108,7 +108,7 @@ Relative to the repository root; each location can be changed with an environmen
 |---|---|---|
 | `outputs/` | job lists, event summaries, significance tables, AOIs, frame maps | `COSEIS_OUTPUT_DIR` |
 | `data/` | Earth Engine downloads, topsApp working folders | `COSEIS_DATA_DIR` |
-| `data/COSEIS-ONE_STOP_SHOP/` | product archive (`HISTORIC_EVENTS/`, `URGENT_RESPONSE/`) and its catalogue (`catalog.json`) | `COSEIS_ARCHIVE_DIR` |
+| `data/COSEIS-ONE_STOP_SHOP/` | product archive (`HISTORIC_EVENTS/`, `URGENT_RESPONSE/`) and its catalog (`catalog.json`) | `COSEIS_ARCHIVE_DIR` |
 | `data/optical/` | optical data store: composites and autoRIFT product versions | `COSEIS_OPTICAL_DIR` |
 
 `outputs/` and `data/` are not tracked by git.
@@ -129,7 +129,7 @@ Each SAR product is made twice:
         S1-COSEIS_SAR-A-R-111-tops-20250804_20250723-071639-00155E_00051N-PP-ba44-v1_0_0.nc (and .png)
 ```
 
-## The archive's catalogue
+## The archive's catalog
 `catalog.json` at the archive root lists every product of the archive: per earthquake, its archive and urgent-response products, SAR and optical, with download links, footprints, the earthquakes each product contains, and each SAR product's job. It is published with the archive. Both cron jobs keep it up to date (`python -m aria_coseis.catalog sync`); `python -m aria_coseis.catalog check` compares it with the files.
 
 Optical products for the archive (`S2-COSEIS_OPT-...`, 30 m east and north displacement and their uncertainty) are made from the optical data store, in the optical environment, and placed beside the event's SAR products: `python -m aria_coseis.optical.netcdf <store event folder>`, then `python -m aria_coseis.catalog sync`.

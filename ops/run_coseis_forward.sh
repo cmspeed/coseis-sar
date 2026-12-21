@@ -76,9 +76,9 @@ fi
 # Execute local processing (discovery disabled via --process_only)
 python -m aria_coseis --forward --pairing coseismic --resolution 30 --do_processing --process_only >> "$LOG_FILE" 2>&1 9>&-
 
-# List what this run placed in the archive's catalogue (aria_coseis.catalog; it takes its own lock)
+# List what this run placed in the archive's catalog (aria_coseis.catalog; it takes its own lock)
 if ! python -m aria_coseis.catalog sync >> "$LOG_FILE" 2>&1 9>&-; then
-    echo "$(date): catalogue sync reported problems; the next run tries again." >> "$LOG_FILE"
+    echo "$(date): catalog sync reported problems; the next run tries again." >> "$LOG_FILE"
 fi
 
 # Viewer files of the new products (aria_coseis.viewer; does nothing unless COSEIS_VIEWER_* are set)

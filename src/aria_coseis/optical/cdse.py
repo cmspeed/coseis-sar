@@ -10,7 +10,7 @@ the Data Space, on the same grid and paths (the event's med90 composites, as com
 Collection-1 scenes only (processing baseline >= 05.00) and the Level-2A scene classification as the
 cloud mask. For each event, path and window:
 
-1. The OData catalogue gives the path's Level-1C products intersecting the AOI rectangle in the
+1. The OData catalog gives the path's Level-1C products intersecting the AOI rectangle in the
    window. Baselines below the recipe's minimum are left out (and, for the *cdseref recipes,
    products whose datastrip's geometric refinement failed: Image_Refining NOT_REFINED in
    MTD_DS.xml); per tile and acquisition date the highest baseline (then the latest processing) is

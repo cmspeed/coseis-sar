@@ -52,7 +52,7 @@ def configured() -> bool:
 
 
 def datasets(cat: dict[str, Any]) -> list[dict[str, str]]:
-    """Every dataset of the catalogue, without those the viewer hides."""
+    """Every dataset of the catalog, without those the viewer hides."""
     hidden_file = Path(config.VIEWER_GENERATOR) / "excluded_jobs.json"
     hidden = set(json.loads(hidden_file.read_text())) if hidden_file.exists() else set()
     found = []

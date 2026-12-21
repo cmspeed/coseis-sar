@@ -7,7 +7,7 @@ Every PRE/POST composite pair is misregistered as a whole by a random amount (ab
 GNSS, the reference is the far field: the median dx and dy of the nodes more than a set distance from
 every rupture, subtracted from the whole product.
 
-The ruptures are those of the catalogued events (the store's events.json) with the epicentre in the
+The ruptures are those of the cataloged events (the store's events.json) with the epicentre in the
 product and the origin within its composite windows: for each, the surface projection of its USGS
 finite-fault sub-faults with at least 10 % of the peak slip, or, without a finite-fault model, a
 circle of half the surface-rupture length of Wells & Coppersmith (1994, all slip types) around the
@@ -34,7 +34,7 @@ def events_in(
     t0: str,
     t1: str,
 ) -> list[dict[str, Any]]:
-    """Catalogued events with the epicentre inside (lon0, lat0, lon1, lat1) and origin in [t0, t1]."""
+    """Cataloged events with the epicentre inside (lon0, lat0, lon1, lat1) and origin in [t0, t1]."""
     lon0, lat0, lon1, lat1 = bounds_lon_lat
     out = []
     for folder, m in sorted(catalog.items()):

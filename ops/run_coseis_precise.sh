@@ -33,9 +33,9 @@ LOG_FILE="logs/precise.log"
 # code is the clone's main, which run_coseis_forward.sh keeps up to date.
 python -u -m aria_coseis --precise >> "$LOG_FILE" 2>&1
 
-# List the new production products in the archive's catalogue (aria_coseis.catalog)
+# List the new production products in the archive's catalog (aria_coseis.catalog)
 if ! python -u -m aria_coseis.catalog sync >> "$LOG_FILE" 2>&1; then
-    echo "$(date): catalogue sync reported problems; the next run tries again." >> "$LOG_FILE"
+    echo "$(date): catalog sync reported problems; the next run tries again." >> "$LOG_FILE"
 fi
 
 # Viewer files of the new products (aria_coseis.viewer; does nothing unless COSEIS_VIEWER_* are set)

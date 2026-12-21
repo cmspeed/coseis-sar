@@ -52,7 +52,7 @@ LOCK_FILE = os.environ.get("COSEIS_LOCK_FILE") or "/tmp/coseis_processing.lock"
 # HISTORIC_EVENTS/. The processing machine sets COSEIS_ARCHIVE_DIR in its crontab.
 ARCHIVE_DIR = os.environ.get("COSEIS_ARCHIVE_DIR") or os.path.join("data", "COSEIS-ONE_STOP_SHOP")
 
-# Where the archive is published (a copy of ARCHIVE_DIR); the catalogue's download links point here
+# Where the archive is published (a copy of ARCHIVE_DIR); the catalog's download links point here
 ARCHIVE_URL = (
     os.environ.get("COSEIS_ARCHIVE_URL") or "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/"
 )
@@ -72,7 +72,7 @@ PRECISE_LOCK_FILE = os.environ.get("COSEIS_PRECISE_LOCK_FILE") or "/tmp/coseis_p
 PRECISE_GIVE_UP_DAYS = 30
 # Held (on local disk) while either runner reads and rewrites a queue entry
 QUEUE_LOCK_FILE = os.environ.get("COSEIS_QUEUE_LOCK_FILE") or "/tmp/coseis_precise_queue.lock"
-# Held (on local disk) while either runner syncs the archive's catalogue (aria_coseis.catalog)
+# Held (on local disk) while either runner syncs the archive's catalog (aria_coseis.catalog)
 CATALOG_LOCK_FILE = os.environ.get("COSEIS_CATALOG_LOCK_FILE") or "/tmp/coseis_catalog.lock"
 
 # Viewer files (images, metadata.json, layers.json) of each product, made by the viewer repo's
@@ -104,7 +104,7 @@ def precise_queue_dir() -> str:
 
 
 def catalog_path() -> str:
-    """The archive's catalogue (aria_coseis.catalog), at the archive root."""
+    """The archive's catalog (aria_coseis.catalog), at the archive root."""
     return os.path.join(ARCHIVE_DIR, "catalog.json")
 
 
