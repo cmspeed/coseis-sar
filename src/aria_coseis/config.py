@@ -75,6 +75,14 @@ QUEUE_LOCK_FILE = os.environ.get("COSEIS_QUEUE_LOCK_FILE") or "/tmp/coseis_preci
 # Held (on local disk) while either runner syncs the archive's catalogue (aria_coseis.catalog)
 CATALOG_LOCK_FILE = os.environ.get("COSEIS_CATALOG_LOCK_FILE") or "/tmp/coseis_catalog.lock"
 
+# Viewer files (images, metadata.json, layers.json) of each product, made by the viewer repo's
+# generator (aria_coseis.viewer). All three must be set, else the step does nothing.
+VIEWER_GENERATOR = os.environ.get("COSEIS_VIEWER_GENERATOR") or ""  # the repo's generator/ folder
+VIEWER_PYTHON = os.environ.get("COSEIS_VIEWER_PYTHON") or ""  # Python of its pixi environment
+VIEWER_OUT = os.environ.get("COSEIS_VIEWER_OUT") or ""  # output folder (holds pngs/, pngs_urgent/)
+VIEWER_LIMIT = int(os.environ.get("COSEIS_VIEWER_LIMIT") or 20)  # datasets per run (0: no limit)
+VIEWER_LOCK_FILE = os.environ.get("COSEIS_VIEWER_LOCK_FILE") or "/tmp/coseis_viewer.lock"
+
 # topsApp: conda environment (the processing machine sets COSEIS_TOPSAPP_ENV in its crontab) and
 # the CPU cores each runner pins it to (taskset -c)
 TOPSAPP_ENV = os.environ.get("COSEIS_TOPSAPP_ENV") or "topsapp"

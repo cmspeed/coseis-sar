@@ -47,6 +47,13 @@ Precise orbits (AUX_POEORB) appear about 3 weeks after an acquisition, so the ur
 - Created once from the catalogue of the 2026 archive cleanup: `python -m aria_coseis.catalog init --legacy <that file>` (archived products are not listed).
 - Optical products are made by hand, in the optical environment: `python -m aria_coseis.optical.netcdf <store event folder>` writes the netCDF beside the event's SAR products (a new event folder if it has none); the next sync lists it.
 
+## Viewer files
+`python -m aria_coseis.viewer sync` (both wrappers, after `catalog sync`) makes each dataset's viewer files: the images, `metadata.json` and `layers.json` that the viewer shows. It reads `catalog.json`, finds the datasets whose folder is incomplete and runs the viewer repo's generator (`generate_pngs_from_catalog.py`, `generate_optical_pngs.py`, `build_layer_index.py`) by subprocess. Output goes to `$COSEIS_VIEWER_OUT/pngs/<event>/<dataset>/` (archive) and `pngs_urgent/` (urgent), the layout of `deformhub-viewer/` on aria-share. Datasets in the generator's `excluded_jobs.json` are skipped.
+- Does nothing unless `COSEIS_VIEWER_GENERATOR` (the repo's `generator/`), `COSEIS_VIEWER_PYTHON` (Python of its pixi environment) and `COSEIS_VIEWER_OUT` are all set. A failure is logged and retried next run; it never fails the run.
+- At most `COSEIS_VIEWER_LIMIT` datasets per run (default 20, newest first; 0 = no limit), so a first run over the whole archive doesn't hold up a cycle. Own lock `/tmp/coseis_viewer.lock` (`COSEIS_VIEWER_LOCK_FILE`): a run skips while another is generating.
+- `python -m aria_coseis.viewer check` lists what is missing; `--event <usgs id>` restricts either command to one earthquake.
+- Dataset ids (`viewer.dataset_id`) copy `generator/viewer_datasets.py` of the viewer repo. Keep them in step.
+
 ## Processing machine setup
 ```bash
 git clone git@github.com:cmspeed/coseis-sar.git && cd coseis-sar   # SSH: cron pushes with a key
@@ -119,5 +126,6 @@ Every path is relative to the repository root and can be overridden with an envi
 - `COSEIS_OUTPUT_DIR`
 - `COSEIS_LOCK_FILE`, `COSEIS_PRECISE_LOCK_FILE`, `COSEIS_CATALOG_LOCK_FILE`
 - `COSEIS_OUTBOX_DIR`, `COSEIS_OUTBOX_STAGING_DIR`
+- `COSEIS_VIEWER_GENERATOR`, `COSEIS_VIEWER_PYTHON`, `COSEIS_VIEWER_OUT`, `COSEIS_VIEWER_LIMIT`, `COSEIS_VIEWER_LOCK_FILE`
 
 These are useful for a dry run against a scratch copy of the tracker, without touching production.
