@@ -29,21 +29,6 @@
         ]
     },
     "tracks": {
-        "DESCENDING_50": {
-            "flight_direction": "DESCENDING",
-            "path_number": 50,
-            "frame_numbers": [
-                460,
-                461
-            ],
-            "partial_job_file": "job_m_58_34_km_ese_of_ercis_turkey_DESCENDING_50_partial.json",
-            "reference_date": "2026-12-18",
-            "status": "READY_FOR_EMAIL",
-            "orbits": "restituted",
-            "processing_status": "Success",
-            "dates": "2026-12-18 (Pre) - 2026-12-24 (Post)",
-            "location": "<archive>/URGENT_RESPONSE/2026/m_58_34_km_ese_of_ercis_turkey_us7000u7bn/S1-COSEIS_SAR_UR-D-R-050-tops-20261224_20261218-031656-00040E_00038N-PP-a68e-v1_0_0"
-        },
         "DESCENDING_79": {
             "flight_direction": "DESCENDING",
             "path_number": 79,
@@ -54,23 +39,6 @@
             "reference_date": "2026-12-14",
             "status": "AWAITING_POST_SEISMIC"
         },
-        "DESCENDING_152": {
-            "flight_direction": "DESCENDING",
-            "path_number": 152,
-            "frame_numbers": [
-                465,
-                467,
-                460,
-                462
-            ],
-            "partial_job_file": "job_m_58_34_km_ese_of_ercis_turkey_DESCENDING_152_partial.json",
-            "reference_date": "2026-12-13",
-            "status": "READY_FOR_EMAIL",
-            "orbits": "restituted",
-            "processing_status": "Success",
-            "dates": "2026-12-13 (Pre) - 2026-12-25 (Post)",
-            "location": "<archive>/URGENT_RESPONSE/2026/m_58_34_km_ese_of_ercis_turkey_us7000u7bn/S1-COSEIS_SAR_UR-D-R-152-tops-20261225_20261213-030836-00042E_00037N-PP-1037-v1_0_0"
-        },
         "ASCENDING_72": {
             "flight_direction": "ASCENDING",
             "path_number": 72,
@@ -80,20 +48,6 @@
             "partial_job_file": "job_m_58_34_km_ese_of_ercis_turkey_ASCENDING_72_partial.json",
             "reference_date": "2026-12-13",
             "status": "AWAITING_POST_SEISMIC"
-        },
-        "ASCENDING_145": {
-            "flight_direction": "ASCENDING",
-            "path_number": 145,
-            "frame_numbers": [
-                125
-            ],
-            "partial_job_file": "job_m_58_34_km_ese_of_ercis_turkey_ASCENDING_145_partial.json",
-            "reference_date": "2026-12-12",
-            "status": "READY_FOR_EMAIL",
-            "orbits": "restituted",
-            "processing_status": "Success",
-            "dates": "2026-12-12 (Pre) - 2026-12-24 (Post)",
-            "location": "<archive>/URGENT_RESPONSE/2026/m_58_34_km_ese_of_ercis_turkey_us7000u7bn/S1-COSEIS_SAR_UR-A-R-145-tops-20261224_20261212-150916-00040E_00038N-PP-bcbd-v1_0_0"
         }
     }
 }
